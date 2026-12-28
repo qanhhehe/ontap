@@ -1,0 +1,1790 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hệ Thống Ôn Tập KTPL & Đa Môn THPT 12</title>
+<style>
+  :root {
+    --bg: #f4f6fa;
+    --surface: #ffffff;
+    --surface-2: #f8fafc;
+    --surface-3: #eef2f7;
+    --border: #e2e8f0;
+    --text: #0f172a;
+    --text-2: #475569;
+    --text-3: #64748b;
+    --primary: #2563eb;
+    --primary-hover: #1d4ed8;
+    --primary-soft: #eff6ff;
+    --success: #059669;
+    --success-soft: #ecfdf5;
+    --danger: #dc2626;
+    --danger-soft: #fef2f2;
+    --warning: #d97706;
+    --warning-soft: #fffbeb;
+    --purple: #7c3aed;
+    --purple-soft: #f5f3ff;
+    --shadow: 0 1px 3px rgba(15,23,42,.06), 0 1px 2px rgba(15,23,42,.04);
+    --shadow-md: 0 8px 24px rgba(15,23,42,.08);
+    --radius: 14px;
+    --radius-sm: 10px;
+    --sidebar-w: 260px;
+    --topbar-h: 64px;
+  }
+  [data-theme="dark"] {
+    --bg: #0b1120;
+    --surface: #131c2e;
+    --surface-2: #19243b;
+    --surface-3: #22304d;
+    --border: #273550;
+    --text: #f1f5f9;
+    --text-2: #cbd5e1;
+    --text-3: #94a3b8;
+    --primary: #3b82f6;
+    --primary-hover: #60a5fa;
+    --primary-soft: rgba(59,130,246,.16);
+    --success: #10b981;
+    --success-soft: rgba(16,185,129,.15);
+    --danger: #ef4444;
+    --danger-soft: rgba(239,68,68,.15);
+    --warning: #f59e0b;
+    --warning-soft: rgba(245,158,11,.15);
+    --purple: #a78bfa;
+    --purple-soft: rgba(167,139,250,.15);
+    --shadow: 0 1px 3px rgba(0,0,0,.3);
+    --shadow-md: 0 10px 28px rgba(0,0,0,.45);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.55; font-size: 15px;
+  }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  button { cursor: pointer; border: none; background: none; }
+  a { color: var(--primary); text-decoration: none; }
+
+  .app { display: flex; min-height: 100vh; }
+  .sidebar {
+    width: var(--sidebar-w); background: var(--surface); border-right: 1px solid var(--border);
+    display: flex; flex-direction: column; position: fixed; inset: 0 auto 0 0; z-index: 40;
+    transition: transform .22s ease;
+  }
+  .brand { padding: 18px 20px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 12px; }
+  .brand-logo {
+    width: 38px; height: 38px; border-radius: 10px;
+    background: linear-gradient(135deg, var(--primary), #6366f1); color: #fff;
+    font-weight: 800; font-size: 15px; display: grid; place-items: center; flex-shrink: 0;
+  }
+  .brand-title { font-weight: 800; font-size: 15px; line-height: 1.2; }
+  .brand-sub { font-size: 12px; color: var(--text-3); margin-top: 2px; }
+  .nav { padding: 12px 10px; flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 3px; }
+  .nav-group-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--text-3); padding: 10px 12px 4px; }
+  .nav-item {
+    display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px 12px;
+    border-radius: var(--radius-sm); color: var(--text-2); font-weight: 500; font-size: 14px; text-align: left;
+  }
+  .nav-item:hover { background: var(--surface-3); color: var(--text); }
+  .nav-item.active { background: var(--primary-soft); color: var(--primary); font-weight: 700; }
+  .nav-item .ico { width: 20px; text-align: center; font-size: 16px; flex-shrink: 0; }
+  .nav-item .badge { margin-left: auto; font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 99px; background: var(--surface-3); color: var(--text-2); }
+  .nav-item .badge.danger { background: var(--danger-soft); color: var(--danger); }
+  .sidebar-footer { padding: 12px 16px; border-top: 1px solid var(--border); font-size: 12px; color: var(--text-3); }
+
+  .main { flex: 1; margin-left: var(--sidebar-w); display: flex; flex-direction: column; min-width: 0; }
+  .topbar {
+    height: var(--topbar-h); background: var(--surface); border-bottom: 1px solid var(--border);
+    position: sticky; top: 0; z-index: 30; display: flex; align-items: center; gap: 10px; padding: 0 22px;
+  }
+  .menu-btn { display: none; width: 38px; height: 38px; border-radius: 10px; border: 1px solid var(--border); align-items: center; justify-content: center; font-size: 18px; }
+  .search-wrap { position: relative; flex: 1; max-width: 380px; }
+  .search-wrap input {
+    width: 100%; height: 38px; padding: 0 14px 0 36px; border: 1px solid var(--border);
+    border-radius: 10px; background: var(--surface-2); font-size: 14px; outline: none;
+  }
+  .search-wrap input:focus { border-color: var(--primary); background: var(--surface); }
+  .search-wrap .s-ico { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--text-3); font-size: 14px; }
+  .topbar-right { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+  .top-select { height: 36px; padding: 0 10px; border: 1px solid var(--border); border-radius: 9px; background: var(--surface-2); font-size: 13px; font-weight: 700; max-width: 180px; }
+  .top-progress {
+    display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--text-2);
+    background: var(--surface-2); border: 1px solid var(--border); padding: 6px 11px; border-radius: 9px;
+  }
+  .top-progress .mini-bar { width: 58px; height: 6px; border-radius: 99px; background: var(--surface-3); overflow: hidden; }
+  .top-progress .mini-bar > span { display: block; height: 100%; background: var(--primary); border-radius: 99px; }
+  .icon-btn { width: 36px; height: 36px; border-radius: 9px; border: 1px solid var(--border); background: var(--surface-2); display: grid; place-items: center; font-size: 16px; }
+  .icon-btn:hover { background: var(--surface-3); }
+
+  .content { padding: 24px; max-width: 1160px; width: 100%; margin: 0 auto; }
+  .backdrop { display: none; position: fixed; inset: 0; background: rgba(15,23,42,.45); z-index: 35; }
+  .backdrop.show { display: block; }
+
+  .page-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; margin-bottom: 18px; flex-wrap: wrap; }
+  .page-title { font-size: 22px; font-weight: 800; }
+  .page-desc { color: var(--text-3); font-size: 14px; margin-top: 3px; }
+
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 20px; }
+  .card + .card { margin-top: 16px; }
+  .card-title { font-size: 15px; font-weight: 700; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .subject-active { border: 2px solid var(--primary) !important; background: var(--primary-soft) !important; }
+
+  .grid { display: grid; gap: 16px; }
+  .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  .stat-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); }
+  .stat-label { font-size: 12px; font-weight: 600; color: var(--text-3); text-transform: uppercase; letter-spacing: .04em; }
+  .stat-value { font-size: 28px; font-weight: 800; margin-top: 6px; line-height: 1.1; }
+  .stat-sub { font-size: 12px; color: var(--text-3); margin-top: 6px; }
+  .stat-card.blue .stat-value { color: var(--primary); }
+  .stat-card.green .stat-value { color: var(--success); }
+  .stat-card.red .stat-value { color: var(--danger); }
+  .stat-card.amber .stat-value { color: var(--warning); }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+    padding: 9px 15px; border-radius: 10px; font-size: 14px; font-weight: 600;
+    border: 1px solid transparent; white-space: nowrap;
+  }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover { background: var(--primary-hover); }
+  .btn-secondary { background: var(--surface-2); border-color: var(--border); color: var(--text); }
+  .btn-secondary:hover { background: var(--surface-3); }
+  .btn-success { background: var(--success); color: #fff; }
+  .btn-danger { background: var(--danger-soft); color: var(--danger); }
+  .btn-danger:hover { background: var(--danger); color: #fff; }
+  .btn-ghost { color: var(--text-2); padding: 6px 10px; }
+  .btn-ghost:hover { background: var(--surface-3); color: var(--text); }
+  .btn-sm { padding: 6px 11px; font-size: 13px; border-radius: 8px; }
+  .btn-lg { padding: 12px 20px; font-size: 15px; border-radius: 12px; }
+  .btn:disabled { opacity: .5; cursor: not-allowed; }
+
+  .pill { display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: 99px; background: var(--surface-3); color: var(--text-2); white-space: nowrap; }
+  .pill.blue { background: var(--primary-soft); color: var(--primary); }
+  .pill.green { background: var(--success-soft); color: var(--success); }
+  .pill.red { background: var(--danger-soft); color: var(--danger); }
+  .pill.amber { background: var(--warning-soft); color: var(--warning); }
+  .pill.purple { background: var(--purple-soft); color: var(--purple); }
+
+  .progress-bar { width: 100%; height: 10px; background: var(--surface-3); border-radius: 99px; overflow: hidden; }
+  .progress-bar > span { display: block; height: 100%; background: linear-gradient(90deg, var(--primary), #6366f1); border-radius: 99px; }
+
+  .hero {
+    background: linear-gradient(135deg, #1d4ed8 0%, #3730a3 100%);
+    color: #fff; border-radius: var(--radius); padding: 24px; display: flex;
+    align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap;
+    box-shadow: var(--shadow-md); margin-bottom: 18px;
+  }
+  .hero h2 { font-size: 22px; font-weight: 800; margin-bottom: 6px; }
+  .hero p { opacity: .92; font-size: 14px; max-width: 620px; }
+  .hero .btn-white { background: #fff; color: #1d4ed8; }
+  .hero .btn-outline-white { border-color: rgba(255,255,255,.45); color: #fff; background: rgba(255,255,255,.12); }
+
+  .tree-chapter { border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); overflow: hidden; margin-bottom: 14px; }
+  .tree-ch-head { padding: 14px 18px; display: flex; align-items: center; gap: 10px; background: var(--surface-2); cursor: pointer; flex-wrap: wrap; }
+  .tree-ch-head:hover { background: var(--surface-3); }
+  .tree-ch-body { padding: 12px 16px; display: flex; flex-direction: column; gap: 10px; border-top: 1px solid var(--border); }
+  .tree-chapter.collapsed .tree-ch-body { display: none; }
+  .tree-arrow { width: 20px; text-align: center; color: var(--text-3); font-size: 12px; }
+  .tree-chapter.collapsed .tree-arrow { transform: rotate(-90deg); }
+
+  .lesson-box { border: 1px solid var(--border); border-radius: 11px; padding: 14px; background: var(--surface); }
+  .lesson-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .lesson-title { font-weight: 700; font-size: 15px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .summary-box {
+    background: var(--surface-2); border-left: 4px solid var(--success);
+    padding: 13px 16px; border-radius: 0 10px 10px 0; margin: 12px 0 10px;
+    font-size: 14px; color: var(--text-2); line-height: 1.65; white-space: pre-line;
+  }
+  .section-list { margin-top: 10px; padding-left: 14px; border-left: 2px solid var(--border); display: flex; flex-direction: column; gap: 7px; }
+  .section-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 8px 11px; border-radius: 9px; background: var(--surface-2); }
+
+  .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+  .field label { font-size: 13px; font-weight: 600; color: var(--text-2); }
+  .input, select.input, textarea.input { width: 100%; padding: 9px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-2); font-size: 14px; outline: none; }
+  .input:focus { border-color: var(--primary); background: var(--surface); }
+  textarea.input { min-height: 100px; resize: vertical; line-height: 1.5; }
+  .filters { display: flex; flex-wrap: wrap; gap: 10px; }
+  .filters .input { width: auto; min-width: 140px; flex: 1; }
+
+  .q-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); }
+  .q-card + .q-card { margin-top: 14px; }
+  .q-meta { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; margin-bottom: 10px; }
+  .passage-box {
+    background: var(--surface-2); border-left: 4px solid var(--primary);
+    padding: 13px 16px; border-radius: 0 10px 10px 0; margin-bottom: 14px;
+    font-size: 14px; color: var(--text-2); line-height: 1.65; white-space: pre-line;
+  }
+  .passage-label { font-size: 11px; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 4px; }
+  .q-stem { font-size: 15.5px; font-weight: 650; margin-bottom: 14px; line-height: 1.55; }
+  .opt-list { display: flex; flex-direction: column; gap: 9px; }
+  .opt {
+    display: flex; align-items: flex-start; gap: 11px; width: 100%; padding: 11px 14px;
+    border: 1.5px solid var(--border); border-radius: 11px; background: var(--surface); text-align: left; font-size: 14.5px;
+  }
+  .opt:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); }
+  .opt .opt-key { width: 26px; height: 26px; border-radius: 7px; background: var(--surface-3); font-weight: 800; font-size: 13px; display: grid; place-items: center; flex-shrink: 0; }
+  .opt.selected { border-color: var(--primary); background: var(--primary-soft); }
+  .opt.selected .opt-key { background: var(--primary); color: #fff; }
+  .opt.correct { border-color: var(--success); background: var(--success-soft); }
+  .opt.correct .opt-key { background: var(--success); color: #fff; }
+  .opt.wrong { border-color: var(--danger); background: var(--danger-soft); }
+  .opt.wrong .opt-key { background: var(--danger); color: #fff; }
+
+  .tf-list { display: flex; flex-direction: column; gap: 10px; }
+  .tf-row {
+    border: 1.5px solid var(--border); border-radius: 11px; padding: 12px 14px;
+    display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; background: var(--surface);
+  }
+  .tf-row.correct { border-color: var(--success); background: var(--success-soft); }
+  .tf-row.wrong { border-color: var(--danger); background: var(--danger-soft); }
+  .tf-text { flex: 1; min-width: 220px; font-size: 14.5px; }
+  .tf-btns { display: flex; gap: 7px; flex-shrink: 0; }
+  .tf-btn { padding: 6px 14px; border-radius: 8px; border: 1.5px solid var(--border); font-size: 13px; font-weight: 700; background: var(--surface-2); }
+  .tf-btn.sel { border-color: var(--primary); background: var(--primary); color: #fff; }
+  .tf-btn.ok { border-color: var(--success); background: var(--success); color: #fff; }
+  .tf-btn.bad { border-color: var(--danger); background: var(--danger); color: #fff; }
+
+  .explain-box { margin-top: 14px; padding: 12px 15px; border-radius: 11px; background: var(--surface-2); border: 1px solid var(--border); font-size: 13.5px; }
+  .explain-box.ok { border-left: 4px solid var(--success); }
+  .explain-box.bad { border-left: 4px solid var(--danger); }
+  .explain-box.warn { border-left: 4px solid var(--warning); }
+
+  .exam-shell { display: grid; grid-template-columns: 1fr 265px; gap: 18px; align-items: start; }
+  .exam-side { position: sticky; top: calc(var(--topbar-h) + 18px); }
+  .timer-box { font-size: 26px; font-weight: 800; text-align: center; padding: 12px; border-radius: 11px; background: var(--surface-2); border: 1px solid var(--border); margin-bottom: 14px; }
+  .timer-box.low { color: var(--danger); background: var(--danger-soft); border-color: var(--danger); }
+  .q-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 14px; }
+  .q-dot { height: 34px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-2); font-size: 12.5px; font-weight: 700; position: relative; }
+  .q-dot.answered { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
+  .q-dot.current { outline: 2px solid var(--primary); outline-offset: 1px; }
+  .q-dot.flagged::after { content: ""; position: absolute; top: 3px; right: 3px; width: 7px; height: 7px; border-radius: 99px; background: var(--warning); }
+
+  .tabs { display: flex; gap: 6px; border-bottom: 1px solid var(--border); margin-bottom: 18px; overflow-x: auto; }
+  .tab { padding: 9px 14px; font-size: 14px; font-weight: 600; color: var(--text-3); border-bottom: 2.5px solid transparent; white-space: nowrap; }
+  .tab.active { color: var(--primary); border-bottom-color: var(--primary); }
+
+  .bar-row { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; font-size: 13.5px; }
+  .bar-label { width: 230px; flex-shrink: 0; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bar-track { flex: 1; height: 12px; background: var(--surface-3); border-radius: 99px; overflow: hidden; }
+  .bar-fill { height: 100%; background: var(--primary); border-radius: 99px; }
+  .bar-val { width: 78px; text-align: right; font-weight: 700; flex-shrink: 0; }
+
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; }
+  th { font-size: 12px; text-transform: uppercase; color: var(--text-3); background: var(--surface-2); }
+
+  .modal-bg { display: none; position: fixed; inset: 0; z-index: 60; background: rgba(15,23,42,.52); place-items: center; padding: 18px; }
+  .modal-bg.show { display: grid; }
+  .modal { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; width: 100%; max-width: 660px; max-height: 90vh; overflow-y: auto; padding: 22px; box-shadow: var(--shadow-md); }
+  .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+  .toast-wrap { position: fixed; right: 20px; bottom: 20px; z-index: 80; display: flex; flex-direction: column; gap: 8px; }
+  .toast { background: #0f172a; color: #fff; padding: 11px 16px; border-radius: 11px; font-size: 13.5px; font-weight: 600; box-shadow: var(--shadow-md); max-width: 340px; }
+  .toast.ok { background: #065f46; }
+  .toast.bad { background: #991b1b; }
+  .toast.warn { background: #92400e; }
+
+  .empty { text-align: center; padding: 36px 20px; color: var(--text-3); }
+  .row-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .mt-2 { margin-top: 8px; }
+  .mt-3 { margin-top: 14px; }
+  .mt-4 { margin-top: 20px; }
+  .mb-2 { margin-bottom: 8px; }
+  .mb-3 { margin-bottom: 14px; }
+  .muted { color: var(--text-3); font-size: 13px; }
+  .divider { height: 1px; background: var(--border); margin: 16px 0; }
+  .drop-zone { border: 2px dashed var(--border); border-radius: 12px; padding: 24px; text-align: center; background: var(--surface-2); }
+
+  @media (max-width: 980px) {
+    .grid-4, .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .exam-shell { grid-template-columns: 1fr; }
+    .exam-side { position: static; }
+  }
+  @media (max-width: 820px) {
+    .sidebar { transform: translateX(-100%); }
+    .sidebar.open { transform: translateX(0); }
+    .main { margin-left: 0; }
+    .menu-btn { display: flex; }
+    .top-progress { display: none; }
+    .content { padding: 16px; }
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    .bar-label { width: 130px; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="backdrop" id="backdrop" onclick="App.toggleSidebar(false)"></div>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-logo">12</div>
+      <div>
+        <div class="brand-title">Ôn Tập THPT 12</div>
+        <div class="brand-sub">KTPL • Lịch sử • Đa môn</div>
+      </div>
+    </div>
+
+    <nav class="nav" id="nav">
+      <div class="nav-group-label">Học tập</div>
+      <button class="nav-item active" data-view="home" onclick="App.go('home')"><span class="ico">🏠</span>Trang chủ</button>
+      <button class="nav-item" data-view="curriculum" onclick="App.go('curriculum')"><span class="ico">📚</span>Kiến thức &amp; Chương</button>
+      <button class="nav-item" data-view="bank" onclick="App.go('bank')"><span class="ico">🗂️</span>Ngân hàng câu hỏi<span class="badge" id="nb-total">0</span></button>
+
+      <div class="nav-group-label">Ôn luyện</div>
+      <button class="nav-item" data-view="practice" onclick="App.go('practice')"><span class="ico">🎯</span>Luyện tập</button>
+      <button class="nav-item" data-view="exam" onclick="App.go('exam')"><span class="ico">⏱️</span>Kiểm tra</button>
+      <button class="nav-item" data-view="mistakes" onclick="App.go('mistakes')"><span class="ico">⚠️</span>Câu hỏi sai<span class="badge danger" id="nb-wrong">0</span></button>
+
+      <div class="nav-group-label">Quản trị</div>
+      <button class="nav-item" data-view="stats" onclick="App.go('stats')"><span class="ico">📊</span>Thống kê tiến độ</button>
+      <button class="nav-item" data-view="manage" onclick="App.go('manage')"><span class="ico">📥</span>Quản lý dữ liệu</button>
+    </nav>
+
+    <div class="sidebar-footer">
+      Lưu tự động trên trình duyệt<br>
+      <span id="footCount">Đang nạp...</span>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="menu-btn" onclick="App.toggleSidebar(true)">☰</button>
+      <div class="search-wrap">
+        <span class="s-ico">🔎</span>
+        <input id="globalSearch" type="search" placeholder="Tìm câu hỏi, từ khóa, bài học..." onkeydown="if(event.key==='Enter') App.doGlobalSearch()">
+      </div>
+      <div class="topbar-right">
+        <select class="top-select" id="subjectSwitch" onchange="App.selectSubject(this.value)"></select>
+        <button class="icon-btn" onclick="App.openNewSubjectModal()" title="Thêm môn học mới">＋</button>
+        <div class="top-progress">
+          <span id="topProgTxt">0%</span>
+          <div class="mini-bar"><span id="topProgBar" style="width:0%"></span></div>
+        </div>
+        <button class="icon-btn" id="themeBtn" onclick="App.toggleTheme()" title="Đổi giao diện">🌙</button>
+      </div>
+    </header>
+    <main class="content" id="view"></main>
+  </div>
+</div>
+
+<div class="modal-bg" id="modalBg" onclick="if(event.target===this) App.closeModal()">
+  <div class="modal" id="modalBody"></div>
+</div>
+<div class="toast-wrap" id="toasts"></div>
+
+<script>
+window.addEventListener("error", function(e) {
+  var v = document.getElementById("view");
+  if (v) {
+    v.innerHTML = '<div class="card" style="border-left:4px solid #dc2626"><h3>Lỗi trình duyệt</h3><p class="muted mt-2">' + String(e.message || e) + '</p></div>';
+  }
+});
+</script>
+<script>
+var STORAGE_KEY = "ktpl12_edtech_state_v1";
+var LETTERS = ["A", "B", "C", "D", "E", "F"];
+var TYPE_LABEL = {
+  single: "TN 1 đáp án",
+  multi: "TN nhiều đáp án",
+  tf: "Đúng / Sai",
+  fill: "Điền từ",
+  short: "Trả lời ngắn",
+  essay: "Tự luận"
+};
+
+var LICHSU12_SEED = {
+  subject: {
+    id: "lichsu12",
+    name: "Lịch sử 12",
+    shortName: "Lịch sử 12",
+    description: "Chủ đề 2 (ASEAN) — Bài 4 (Quá trình thành lập ASEAN) & Bài 5 (Ba trụ cột Cộng đồng ASEAN).",
+    topics: [
+      {
+        id: "ls12-cd2",
+        code: "Chủ đề 2",
+        title: "ASEAN: Những chặng đường lịch sử",
+        lessons: [
+          {
+            id: "ls12-b4",
+            code: "Bài 4",
+            title: "Quá trình thành lập của ASEAN",
+            summary: "1. Quá trình hình thành ASEAN:\n• Bối cảnh: Sau khi giành độc lập dân tộc, các nước Đông Nam Á có nhu cầu hợp tác phát triển kinh tế, chịu thúc đẩy bởi xu thế khu vực hoá (những năm 50–60 thế kỉ XX) và muốn hạn chế ảnh hưởng của các cường quốc bên ngoài.\n• Các tổ chức trước đó: Năm 1961 (ASA: Ma-lai-xi-a, Thái Lan, Phi-lip-pin); Năm 1963 (MAPHILINDO: Ma-lai-xi-a, Phi-lip-pin, In-đô-nê-xi-a); Năm 1966 (Thái Lan gửi dự thảo thành lập).\n• Thành lập: Ngày 8-8-1967 tại Băng Cốc (Thái Lan) với 5 nước sáng lập: In-đô-nê-xi-a, Ma-lai-xi-a, Phi-lip-pin, Xin-ga-po và Thái Lan.",
+            sections: [
+              { id: "ls12-b4-s1", title: "Mục 1: Trắc nghiệm một đáp án (13 câu)" },
+              { id: "ls12-b4-s2", title: "Mục 2: Trắc nghiệm Đúng/Sai (4 câu, 16 ý)" }
+            ]
+          },
+          {
+            id: "ls12-b5",
+            code: "Bài 5",
+            title: "Nội dung ba trụ cột của Cộng đồng ASEAN",
+            summary: "2. Ba trụ cột của Cộng đồng ASEAN:\n• Cộng đồng Chính trị - An ninh (APSC): Hợp tác chính trị - an ninh toàn diện nhằm xây dựng môi trường hoà bình, an ninh trong khối kết hợp đối tác bên ngoài.\n• Cộng đồng Kinh tế (AEC): Xây dựng thị trường và nền tảng sản xuất thống nhất (tự do lưu chuyển hàng hoá, dịch vụ, đầu tư, vốn, lao động có tay nghề), thúc đẩy cạnh tranh, bảo vệ người tiêu dùng, sở hữu trí tuệ, hạ tầng, thương mại điện tử.\n• Cộng đồng Văn hoá - Xã hội (ASCC): Lấy con người làm trung tâm, đoàn kết, bản sắc chung; gồm 6 nội dung: Phát triển con người; Phúc lợi và bảo hiểm xã hội; Các quyền và bình đẳng xã hội; Bảo đảm bền vững môi trường; Tạo dựng bản sắc ASEAN; Thu hẹp khoảng cách phát triển.",
+            sections: [
+              { id: "ls12-b5-s1", title: "Mục 1: Trắc nghiệm một đáp án (9 câu)" },
+              { id: "ls12-b5-s2", title: "Mục 2: Trắc nghiệm Đúng/Sai (5 câu, 20 ý)" }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  passages: {
+    "ls12-b4-p2": "“Sau khi giành được độc lập, các quốc gia Đông Nam Á bước vào thời kỳ phát triển kinh tế, yêu cầu hợp tác khu vực trở nên cấp thiết. Xu thế khu vực hóa trên thế giới những năm 50,60 của thế kỷ XX cổ vũ các nước Đông Nam Á tìm cách liên kết với nhau. Mặt khác, sau Chiến tranh thế giới thứ hai, các cường quốc bên ngoài đã có sự can dự vào khu vực Đông Nam Á. Sự xuất hiện những nhân tố mới này đã trở thành cơ sở để thành lập nên một tổ chức nhằm thúc đẩy hợp tác, tương trợ lẫn nhau giữa các quốc gia ở Đông Nam Á.”\n(SGK Lịch sử 12, Kết nối tri thức, tr. 23)",
+    "ls12-b4-p4": "“ASEAN ra đời trong bối cảnh thế giới và khu vực Đông Nam Á có những chuyển biến quan trọng. Sau Chiến tranh thế giới thứ hai, xu hướng khu vực hóa trên thế giới bắt đầu xuất hiện và ngày càng trở nên phổ biến. Ở Đông Nam Á, các nước có nhu cầu hợp tác với nhau để cùng phát triển kinh tế, xã hội, đồng thời tạo ra sức mạnh tập thể trong việc ứng phó với sự tranh giành ảnh hưởng giữa các nước lớn đối với khu vực trong bối cảnh Chiến tranh lạnh.”\n(SGK Lịch sử 12, Kết nối tri thức, tr. 21)",
+    "ls12-b4-p5": "“Đầu những năm 60 của thế kỷ XX, một số tổ chức khu vực được thành lập như: Hiệp hội Đông Nam Á (1961) gồm Ma-lai-xi-a, Phi-líp-pin và Thái Lan; Tổ chức MAPHILINDO (1963) gồm Ma-lai-xi-a, Phi-líp-pin, In-đô-nê-xi-a. Tuy nhiên, các tổ chức này chỉ tồn tại trong một thời gian ngắn, do những bất đồng trong quan hệ song phương giữa một số nước thành viên… Ngày 8/8/1967, tại Băng Cốc (Thái Lan), Ngoại trưởng năm nước: In-đô-nê-xi-a, Ma-lai-xi-a, Phi-líp-pin, Xin-ga-po và Thái Lan đã thông qua Tuyên bố ASEAN (Tuyên bố Băng Cốc), chính thức thành lập Hiệp hội các quốc gia Đông Nam Á (ASEAN).”\n(SGK Lịch sử 12, Kết nối tri thức, tr. 22)",
+    "ls12-b4-p10": "“Sau Chiến tranh thế giới thứ hai, xu hướng khu vực hóa trên thế giới bắt đầu xuất hiện và ngày càng trở nên phổ biến. Ở Đông Nam Á, các nước có nhu cầu hợp tác để phát triển và tạo sức mạnh tập thể ứng phó với sự tranh giành ảnh hưởng của các nước lớn trong bối cảnh Chiến tranh lạnh. Đầu những năm 60 thế kỷ XX có Hiệp hội Đông Nam Á (1961) và MAPHILINDO (1963) nhưng chỉ tồn tại ngắn hạn do bất đồng song phương. Vào nửa sau những năm 60, các nước nhận thức rõ hơn sự cần thiết của hợp tác khu vực và có những diễn biến thuận lợi để thành lập một tổ chức khu vực.”\n(SGK Lịch sử 12, Kết nối tri thức, tr. 21–22)",
+    "ls12-b5-p1": "Tư liệu 1: “Vấn đề Biển Đông, biến đổi khí hậu, quản trị lưu vực sông Mê Công đang là những thách thức hàng đầu đe doạ sự ổn định và phát triển của Cộng đồng ASEAN nói riêng và Đông Nam Á nói chung. Các thách thức này có tính khu vực, đòi hỏi sự hợp tác chặt chẽ giữa quốc gia ASEAN và giữa ASEAN với đối tác bên ngoài.”\nTư liệu 2: “Để hiện thực hóa AEC, nhiều hiệp định, thoả thuận, sáng kiến đã được đàm phán, ký kết và thực hiện, như Hiệp định Thương mại hàng hóa ASEAN (ATIGA), Hiệp định khung về dịch vụ ASEAN (AFAS), Hiệp định đầu tư toàn diện ASEAN (ACIA),… nhằm tạo ra dòng luân chuyển tự do của hàng hóa, dịch vụ, đầu tư và lao động trong khối ASEAN.”\n(SGK Lịch sử 12, Cánh diều, tr. 22, 25)",
+    "ls12-b5-p8": "“Cộng đồng Chính trị - An ninh ASEAN (APSC) nỗ lực tạo dựng môi trường hòa bình và an ninh ở khu vực thông qua việc nâng cao hợp tác chính trị - an ninh ASEAN lên tầm cao mới để các quốc gia sống hòa bình với nhau và với thế giới trong một môi trường bình đẳng, dân chủ, hòa hợp. Nội dung chính của APSC: hoạt động dựa trên giá trị chuẩn mực chung; gắn kết, hòa bình và tự cường, bảo đảm an ninh toàn diện; xây dựng khu vực năng động, quan hệ rộng mở với bên ngoài.”\n(SGK Lịch sử 12, Chân trời sáng tạo, tr. 30)",
+    "ls12-b5-p9": "“Cộng đồng Kinh tế ASEAN (AFC) hướng đến tạo dựng một khu vực kinh tế ASEAN ổn định, thịnh vượng và cạnh tranh cao, có sự di chuyển tự do của hàng hóa, dịch vụ và đầu tư, vốn, phát triển đồng đều, giảm nghèo, thu hẹp khoảng cách kinh tế - xã hội. Nội dung chính: tạo thị trường chung và cơ sở sản xuất thống nhất; xây dựng khu vực cạnh tranh, phát triển đồng đều; đưa Cộng đồng hội nhập vào nền kinh tế toàn cầu.”\n(SGK Lịch sử 12, Chân trời sáng tạo, tr. 30)",
+    "ls12-b5-p10": "“Cộng đồng Văn hóa - Xã hội ASEAN (ASCC) hướng đến xây dựng một cộng đồng lấy con người làm trung tâm, đoàn kết và thống nhất bền lâu. ASC chú trọng gìn giữ và phát huy giá trị văn hóa truyền thống, thúc đẩy trao đổi văn hóa, đề cao nguyên tắc thống nhất trong đa dạng. Nội dung chính: phát triển con người; xây dựng xã hội đùm bọc, gắn kết xã hội; đảm bảo môi trường vững; tạo dựng bản sắc ASEAN.”\n(SGK Lịch sử 12, Chân trời sáng tạo, tr. 30)",
+    "ls12-b5-p15": "Tư liệu 1: Kế hoạch Tổng thể xây dựng Cộng đồng Chính trị - An ninh ASEAN (2009 - 2015) gồm ba nội dung chính: chuẩn mực chung; khu vực gắn kết, hòa bình và tự cường với an ninh toàn diện; khu vực năng động và rộng mở với bên ngoài.\nTư liệu 2: “Sau khi AEC thành lập, hợp tác kinh tế giữa các nước ASEAN gia tăng nhanh chóng. Thương mại Việt Nam - ASEAN tăng từ hơn 41 tỉ USD (2016) lên hơn 70 tỉ USD (2021).”\nTư liệu 3: Kế hoạch Tổng thể xây dựng Cộng đồng Văn hóa - Xã hội ASEAN (2009) gồm sáu nội dung chính: Phát triển con người; Phúc lợi và bảo hiểm xã hội; Bình đẳng xã hội và các quyền; Bảo đảm bền vững môi trường; Xây dựng bản sắc ASEAN; Thu hẹp khoảng cách phát triển.\n(SGK Lịch sử 12, Kết nối tri thức, tr. 27–28)"
+  },
+  questions: [
+    { id: "LS12-B4-TN-01", label: "Câu 1", subjectId: "lichsu12", topicId: "ls12-cd2", lessonId: "ls12-b4", sectionId: "ls12-b4-s1", type: "single", q: "Hiệp hội các quốc gia Đông Nam Á (ASEAN) ra đời trong hoàn cảnh nào sau đây?", opts: ["Thế giới và khu vực đang có những chuyển biến quan trọng.", "Tất cả các nước khu vực Đông Nam Á đều giành được độc lập.", "Chiến tranh lạnh kết thúc, các dân tộc đang hòa hợp, hòa giải.", "Xu thế hòa hoãn Đông - Tây trở thành chủ đạo trên thế giới."], ans: 0, answerSource: "original", explain: "Đáp án gốc tài liệu: A." },
+    { id: "LS12-B4-TN-02", label: "Câu 2", subjectId: "lichsu12", topicId: "ls12-cd2", lessonId: "ls12-b4", sectionId: "ls12-b4-s1", type: "single", q: "Một trong những xu thế xuất hiện từ sau Chiến tranh thế giới thứ hai (1945) là", opts: ["Chống khủng bố.", "Liên kết khu vực.", "Thực dân hóa.", "Toàn cầu hóa."], ans: 1, answerSource: "original", explain: "Đáp án gốc tài liệu: B." },
+    { id: "LS12-B4-TN-03", label: "Câu 3", subjectId: "lichsu12", topicId: "ls12-cd2", lessonId: "ls12-b4", sectionId: "ls12-b4-s1", type: "single", q: "Ngày 8 - 8 - 1967, tại Băng - Cốc (Thái Lan) đã diễn ra sự kiện nào?", opts: ["Tuyên bố thành lập tổ chức ASEAN.", "Vấn đề Cam-pu-chia được giải quyết.", "Lễ kết nạp Việt Nam làm thành viên.", "Hiệp ước Ba-li đã được thông qua."], ans: 0, answerSource: "original", explain: "Đáp án gốc tài liệu: A." },
+    { id: "LS12-B4-TN-04", label: "Câu 4", subjectId: "lichsu12", topicId: "ls12-cd2", lessonId: "ls12-b4", sectionId: "ls12-b4-s1", type: "single", q: "Một trong những mục đích thành lập của tổ chức ASEAN là", opts: ["đưa Đông Nam Á trở thành số 1 thế giới.", "xây dựng khối tư bản chủ nghĩa phát triển.", "thúc đẩy hoà bình - ổn định của khu vực.", "thúc đẩy sự hợp tác toàn diện, thống nhất."], ans: 2, answerSource: "original", explain: "Đáp án gốc tài liệu: C." },
+    { id: "LS12-B4-TN-05", label: "Câu 5", subjectId: "lichsu12", topicId: "ls12-cd2", lessonId: "ls12-b4", sectionId: "ls12-b4-s1", type: "single", q: "Văn kiện nào đã nêu rõ mục đích thành lập của tổ chức ASEAN?", opts: ["Tuyên bố ASEAN.", "Hiệp định Giơ-ne-vơ.", "Hiệp định Pa-ris.", "Tuyên bố Lahay."], ans: 0, answerSource: "original", explain: "Đáp án gốc tài liệu: A." },
+    { id: "LS12-B4-TN-11", label: "Câu 11", subjectId: "lichsu12", topicId: "ls12-cd2", lessonId: "ls12-b4", sectionId: "ls12-b4-s1", type: "single", q: "Trong Chiến tranh thế giới thứ hai (1939 - 1945), Đông Nam Á là thuộc địa của", opts: ["Nhật.", "Anh.", "Pháp.", "Mỹ."], ans: 0, answerSource: "original", explain: "Đáp án gốc tài liệu: A." },
+    { id: "LS12-B4-TN-12", label: "Câu 12", subjectId: "lichsu12", topicId: "ls12-cd2", lessonId: "ls12-b4", sectionId: "ls12-b4-s1", type: "single", q: "Một trong những quốc gia tham gia sáng lập tổ chức ASEAN (1967) là", opts: ["Cam-pu-chia.", "Việt Nam.", "Thái Lan.", "Bru-nây."], ans: 2, answerSource: "original", explain: "Đáp án gốc tài liệu: C." },
+    { id: "LS12-B4-TN-13", label: "Câu 13", subjectId: "lichsu12", topicId: "ls12-cd2", lessonId: "ls12-b4", sectionId: "ls12-b4-s1", type: "single", q: "Ba nước ở Đông Nam Á tuyên bố độc lập vào năm 1945 là", opts: ["In-đô-nê-xi-a, Việt Nam, Ma-lai-xi-a.", "In-đô-nê-xi-a, Việt Nam, Lào.", "Việt Nam, Lào, Cam-pu-chia.", "Xin-ga-po, In-đô-nê-xi-a, Việt Nam."], ans: 1, answerSource: "original", explain: "Đáp án gốc tài liệu: B." },
+    { id: "LS12-B4-TN-14", label: "Câu 14", subjectId: "lichsu12", topicId: "ls12-cd2", lessonId: "ls12-b4", sectionId: "ls12-b4-s1", type: "single", q: "Một trong những mục tiêu của tổ chức ASEAN khi thành lập là", opts: ["phát triển kinh tế và văn hóa thông qua những nỗ lực hợp tác chung.", "tăng cường quan hệ hợp tác mọi mặt nhằm phát triển kinh tế - xã hội.", "để củng cố quan hệ chính trị, giúp đỡ Đông Dương giành lại độc lập.", "để giải quyết vấn đề xung đột Cam-pu-chia và tranh chấp ở Biển Đông."], ans: 0, answerSource: "original", explain: "Đáp án gốc tài liệu: A." },
+    { id: "LS12-B4-TN-15", label: "Câu 15", subjectId: "lichsu12", topicId: "ls12-cd2", lessonId: "ls12-b4", sectionId: "ls12-b4-s1", type: "single", q: "Tổ chức hợp tác nào mang tính khu vực trên thế giới đã cổ vũ các nước Đông Nam Á tìm cách liên kết lại với nhau?", opts: ["Diễn đàn hợp tác kinh tế Á - Âu.", "Diễn đàn kinh tế Thái Bình Dương.", "Cộng đồng các quốc gia độc lập.", "Cộng đồng kinh tế Châu Âu."], ans: 3, answerSource: "original", explain: "Đáp án gốc tài liệu: D." },
+    { id: "LS12-B4-TN-16", label: "Câu 16", subjectId: "lichsu12", topicId: "ls12-cd2", lessonId: "ls12-b4", sectionId: "ls12-b4-s1", type: "single", q: "Một trong những nguyên nhân thúc đẩy sự ra đời của tổ chức ASEAN là", opts: ["hợp tác để cùng nhau phát triển.", "thành lập một liên minh quân sự.", "tiến tới thành lập nước Liên bang.", "tổ chức lại trật tự khu vực châu Á."], ans: 0, answerSource: "original", explain: "Đáp án gốc tài liệu: A." },
+    { id: "LS12-B4-TN-18", label: "Câu 18", subjectId: "lichsu12", topicId: "ls12-cd2", lessonId: "ls12-b4", sectionId: "ls12-b4-s1", type: "single", q: "Một trong những khó khăn mà các nước ASEAN phải đương đầu sau khi thành lập là", opts: ["khủng hoảng tài chính.", "xuất phát điểm rất thấp.", "nhiều dịch bệnh diễn ra.", "xu thế hợp tác khu vực."], ans: 1, answerSource: "original", explain: "Đáp án gốc tài liệu: B." },
+    { id: "LS12-B4-TN-21", label: "Câu 21", subjectId: "lichsu12", topicId: "ls12-cd2", lessonId: "ls12-b4", sectionId: "ls12-b4-s1", type: "single", q: "Một trong những thuận lợi cơ bản mà các nước ASEAN có được sau Chiến tranh thế giới thứ hai (1945) là", opts: ["đã cơ bản giành được độc lập.", "nhận viện trợ kinh tế của Mỹ.", "khôi phục quan hệ với Nhật.", "thiết lập quan hệ với Liên Xô."], ans: 0, answerSource: "original", explain: "Đáp án gốc tài liệu: A." },
+    {
+      id: "LS12-B4-DS-02", label: "Đ/S Câu 2", subjectId: "lichsu12", topicId: "ls12-cd2",
+      lessonId: "ls12-b4", sectionId: "ls12-b4-s2", type: "tf", passageId: "ls12-b4-p2",
+      q: "Đọc tư liệu và chọn Đúng hoặc Sai:",
+      items: [
+        { k: "a", text: "Tư liệu nói về mục đích hoạt động và quá trình thành lập tổ chức ASEAN.", ans: true, explain: "Đáp án gốc: Đ." },
+        { k: "b", text: "ASEAN đã trở thành tổ chức bao gồm tất cả các quốc gia ở Đông Nam Á.", ans: false, explain: "Đáp án gốc: S." },
+        { k: "c", text: "ASEAN ra đời trong bối cảnh các cường quốc can thiệp vào Đông Nam Á.", ans: true, explain: "Đáp án gốc: Đ." },
+        { k: "d", text: "Tổ chức ASEAN ban đầu gồm có 5 nước, trong đó Thái Lan là nước lãnh đạo.", ans: false, explain: "Đáp án gốc: S." }
+      ],
+      answerSource: "original"
+    },
+    {
+      id: "LS12-B4-DS-04", label: "Đ/S Câu 4", subjectId: "lichsu12", topicId: "ls12-cd2",
+      lessonId: "ls12-b4", sectionId: "ls12-b4-s2", type: "tf", passageId: "ls12-b4-p4",
+      q: "Đọc tư liệu và chọn Đúng hoặc Sai:",
+      items: [
+        { k: "a", text: "ASEAN ra đời khi thế giới đang chứng kiến xu thế khu vực hóa và Toàn cầu hóa.", ans: false, explain: "Đáp án gốc: S." },
+        { k: "b", text: "ASEAN ra đời nhằm hợp tác khu vực và hạn chế ảnh hưởng của cường quốc bên ngoài.", ans: true, explain: "Đáp án gốc: Đ." },
+        { k: "c", text: "Các nước Đông Nam Á hợp tác khu vực để cạnh tranh ảnh hưởng với các cường quốc.", ans: false, explain: "Đáp án gốc: S." },
+        { k: "d", text: "Cùng với Liên hợp quốc, ASEAN là tổ chức hợp tác khu vực ra đời sớm và thành công.", ans: false, explain: "Đáp án gốc: S." }
+      ],
+      answerSource: "original"
+    },
+    {
+      id: "LS12-B4-DS-05", label: "Đ/S Câu 5", subjectId: "lichsu12", topicId: "ls12-cd2",
+      lessonId: "ls12-b4", sectionId: "ls12-b4-s2", type: "tf", passageId: "ls12-b4-p5",
+      q: "Đọc tư liệu và chọn Đúng hoặc Sai:",
+      items: [
+        { k: "a", text: "Tiền thân của ASEAN là tổ chức Hiệp hội Đông Nam Á và MAPHILINDO.", ans: false, explain: "Đáp án gốc: S." },
+        { k: "b", text: "Sau khi thành lập, tổ chức ASEAN gặp phải những bất đồng trong quan hệ.", ans: false, explain: "Đáp án gốc: S." },
+        { k: "c", text: "ASEAN ra đời năm 1967 với số thành viên chính thức ban đầu là năm nước.", ans: true, explain: "Đáp án gốc: Đ." },
+        { k: "d", text: "ASEAN ra đời trong bối cảnh cuộc chiến tranh của Mỹ ở Việt Nam diễn ra.", ans: true, explain: "Đáp án gốc: Đ." }
+      ],
+      answerSource: "original"
+    },
+    {
+      id: "LS12-B4-DS-10", label: "Đ/S Câu 10", subjectId: "lichsu12", topicId: "ls12-cd2",
+      lessonId: "ls12-b4", sectionId: "ls12-b4-s2", type: "tf", passageId: "ls12-b4-p10",
+      q: "Đọc tư liệu và chọn Đúng hoặc Sai:",
+      items: [
+        { k: "a", text: "Tổ chức liên kết khu vực ở Đông Nam Á chịu ảnh hưởng bởi xu hướng khu vực hóa.", ans: true, explain: "Đáp án gốc: Đ." },
+        { k: "b", text: "Tiền thân của ASEAN là hai tổ chức: Hiệp hội Đông Nam Á và MAPHILINDO.", ans: false, explain: "Đáp án gốc: S." },
+        { k: "c", text: "ASEAN thành lập trong bối cảnh các nước lớn tăng cường ảnh hưởng vào khu vực.", ans: true, explain: "Đáp án gốc: Đ." },
+        { k: "d", text: "Các nước Đông Nam Á muốn thành lập tổ chức khu vực để tranh giành ảnh hưởng.", ans: true, explain: "Đáp án gốc trang 12 ghi: Đ (nên đối chiếu thêm với thầy cô)." }
+      ],
+      answerSource: "original"
+    },
+    { id: "LS12-B5-TN-05", label: "Câu 5", subjectId: "lichsu12", topicId: "ls12-cd2", lessonId: "ls12-b5", sectionId: "ls12-b5-s1", type: "single", q: "Một trong những nội dung hợp tác của Cộng đồng ASEAN là:", opts: ["quân sự.", "đối ngoại.", "kinh tế.", "dân chủ."], ans: 2, answerSource: "original", explain: "Đáp án gốc tài liệu: C." },
+    { id: "LS12-B5-TN-11", label: "Câu 11", subjectId: "lichsu12", topicId: "ls12-cd2", lessonId: "ls12-b5", sectionId: "ls12-b5-s1", type: "single", q: "Cộng đồng ASEAN có bao nhiêu trụ cột?", opts: ["5", "7", "9", "3"], ans: 3, answerSource: "original", explain: "Đáp án gốc tài liệu: D." },
+    { id: "LS12-B5-TN-12", label: "Câu 12", subjectId: "lichsu12", topicId: "ls12-cd2", lessonId: "ls12-b5", sectionId: "ls12-b5-s1", type: "single", q: "Đâu không phải là một trong những trụ cột của Cộng đồng ASEAN?", opts: ["Cộng đồng Chính trị - An ninh.", "Cộng đồng Văn hóa - Xã hội.", "Cộng đồng An ninh - Quốc phòng.", "Cộng đồng Kinh tế."], ans: 2, answerSource: "original", explain: "Đáp án gốc tài liệu: C." },
+    { id: "LS12-B5-TN-13", label: "Câu 13", subjectId: "lichsu12", topicId: "ls12-cd2", lessonId: "ls12-b5", sectionId: "ls12-b5-s1", type: "single", q: "Hợp tác kinh tế giữa các nước ASEAN tăng lên nhanh chóng từ khi", opts: ["Cộng đồng kinh tế ASEAN được thành lập.", "Hội nghị cấp cao ASEAN lần thứ 10 (2004).", "Tuyên bố chung Cua-la Lăm-pơ (tại Malaxia).", "Hội nghị cấp cao của ba nước Đông Dương."], ans: 0, answerSource: "original", explain: "Đáp án gốc tài liệu: A." },
+    { id: "LS12-B5-TN-18", label: "Câu 18", subjectId: "lichsu12", topicId: "ls12-cd2", lessonId: "ls12-b5", sectionId: "ls12-b5-s1", type: "single", q: "Một trong những khó khăn mà các nước Đông Nam Á phải đương đầu khi quyết định xây dựng Cộng đồng chính trị - an ninh (APSC) là", opts: ["các quốc gia thành viên ASEAN từ chối tham gia.", "gây mối nghi ngờ cho các cường quốc láng giềng.", "ảnh hưởng đến chủ quyền của quốc gia, dân tộc.", "tạo ra nguy cơ đánh mất bản sắc văn hóa dân tộc."], ans: 1, answerSource: "original", explain: "Đáp án gốc tài liệu: B." },
+    { id: "LS12-B5-TN-19", label: "Câu 19", subjectId: "lichsu12", topicId: "ls12-cd2", lessonId: "ls12-b5", sectionId: "ls12-b5-s1", type: "single", q: "Tính chất của Cộng đồng Chính trị - An ninh ASEAN (APSC) là", opts: ["phi quân sự.", "phi hạt nhân.", "phòng thủ chung.", "liên minh quân sự."], ans: 0, answerSource: "original", explain: "Đáp án gốc tài liệu: A." },
+    { id: "LS12-B5-TN-20", label: "Câu 20", subjectId: "lichsu12", topicId: "ls12-cd2", lessonId: "ls12-b5", sectionId: "ls12-b5-s1", type: "single", q: "Nguyên tắc hoạt động quan trọng nhất của Cộng đồng chính trị - an ninh (APSC) là", opts: ["tôn trọng quyền con người.", "tuân thủ luật pháp quốc tế.", "thực hiện tự do, dân chủ.", "đảm bảo hòa bình, an ninh."], ans: 1, answerSource: "original", explain: "Đáp án gốc tài liệu: B." },
+    { id: "LS12-B5-TN-24", label: "Câu 24", subjectId: "lichsu12", topicId: "ls12-cd2", lessonId: "ls12-b5", sectionId: "ls12-b5-s1", type: "single", q: "Nội dung nào sau đây là mục tiêu hướng tới của các nước Đông Nam Á khi xây dựng Cộng đồng kinh tế ASEAN?", opts: ["thu hẹp khoảng cách giữa các nước ASEAN về dân trí.", "giảm nghèo, thu hẹp khoảng cách về kinh tế - xã hội.", "xây dựng một ASEAN giàu có, không vũ khí hạt nhân.", "đưa ASEAN trở thành tổ chức liên kết lớn nhất thế giới."], ans: 1, answerSource: "original", explain: "Đáp án gốc tài liệu: B." },
+    { id: "LS12-B5-TN-25", label: "Câu 25", subjectId: "lichsu12", topicId: "ls12-cd2", lessonId: "ls12-b5", sectionId: "ls12-b5-s1", type: "single", q: "Nội dung nào sau đây là mục tiêu hướng tới của các nước Đông Nam Á khi xây dựng Cộng đồng Văn hóa - Xã hội ASEAN?", opts: ["thu hẹp khoảng cách giữa các nước ASEAN về dân trí.", "xây dựng tình đoàn kết, hữu nghị giữa các nước ASEAN.", "xây dựng một ASEAN giàu có, không có vũ khí hạt nhân.", "đưa ASEAN trở thành tổ chức liên kết lớn nhất thế giới."], ans: 1, answerSource: "original", explain: "Đáp án gốc tài liệu: B." },
+    {
+      id: "LS12-B5-DS-01", label: "Đ/S Câu 1", subjectId: "lichsu12", topicId: "ls12-cd2",
+      lessonId: "ls12-b5", sectionId: "ls12-b5-s2", type: "tf", passageId: "ls12-b5-p1",
+      q: "Đọc tư liệu và chọn Đúng hoặc Sai:",
+      items: [
+        { k: "a", text: "Tư liệu 1 nói về những thách thức mà ASEAN đang phải đối mặt hiện nay.", ans: true, explain: "Đáp án gốc: Đ." },
+        { k: "b", text: "Tư liệu 2 nói về cách thức giải quyết những thách thức nêu ra ở tư liệu 1.", ans: false, explain: "Đáp án gốc: S." },
+        { k: "c", text: "Tư liệu 2 nói về AEC, đây là một trong ba trụ cột của Cộng đồng ASEAN.", ans: true, explain: "Đáp án gốc: Đ." },
+        { k: "d", text: "Để xây dựng Cộng đồng ASEAN, cần hợp tác nội khối và với bên ngoài.", ans: true, explain: "Đáp án gốc: Đ." }
+      ],
+      answerSource: "original"
+    },
+    {
+      id: "LS12-B5-DS-08", label: "Đ/S Câu 8", subjectId: "lichsu12", topicId: "ls12-cd2",
+      lessonId: "ls12-b5", sectionId: "ls12-b5-s2", type: "tf", passageId: "ls12-b5-p8",
+      q: "Đọc tư liệu và chọn Đúng hoặc Sai:",
+      items: [
+        { k: "a", text: "Cộng đồng chính trị - an ninh là một trong ba trụ cột của Cộng đồng ASEAN.", ans: true, explain: "Đáp án gốc: Đ." },
+        { k: "b", text: "Để xây dựng APSC, các nước ASEAN tập hợp thành liên minh quân sự chung.", ans: false, explain: "Đáp án gốc: S." },
+        { k: "c", text: "Mục tiêu của APSC là tạo ra môi trường khu vực bình đẳng, dân chủ, hòa hợp.", ans: true, explain: "Đáp án gốc: Đ." },
+        { k: "d", text: "Hợp tác chính trị - an ninh là nội dung quan trọng nhất trong khối ASEAN.", ans: false, explain: "Đáp án gốc: S." }
+      ],
+      answerSource: "original"
+    },
+    {
+      id: "LS12-B5-DS-09", label: "Đ/S Câu 9", subjectId: "lichsu12", topicId: "ls12-cd2",
+      lessonId: "ls12-b5", sectionId: "ls12-b5-s2", type: "tf", passageId: "ls12-b5-p9",
+      q: "Đọc tư liệu và chọn Đúng hoặc Sai:",
+      items: [
+        { k: "a", text: "Cộng đồng kinh tế ASEAN là một trong ba trụ cột của Cộng đồng ASEAN.", ans: true, explain: "Đáp án gốc: Đ (bản gốc in 'AFC', viết chuẩn là AEC)." },
+        { k: "b", text: "Để xây dựng AFC, các nước ASEAN cần nhất thể hóa về kinh tế, tài chính.", ans: false, explain: "Đáp án gốc: S." },
+        { k: "c", text: "Mục tiêu của AFC nhằm xây dựng khu vực cạnh tranh và phát triển đồng đều.", ans: true, explain: "Đáp án gốc: Đ." },
+        { k: "d", text: "Hợp tác kinh tế là nội dung quan trọng nhất trong hợp tác nội khối ASEAN.", ans: false, explain: "Đáp án gốc: S." }
+      ],
+      answerSource: "original"
+    },
+    {
+      id: "LS12-B5-DS-10", label: "Đ/S Câu 10", subjectId: "lichsu12", topicId: "ls12-cd2",
+      lessonId: "ls12-b5", sectionId: "ls12-b5-s2", type: "tf", passageId: "ls12-b5-p10",
+      q: "Đọc tư liệu và chọn Đúng hoặc Sai:",
+      items: [
+        { k: "a", text: "Cộng đồng Văn hóa - xã hội là một trong ba trụ cột của Cộng đồng ASEAN.", ans: true, explain: "Đáp án gốc: Đ (bản gốc in 'ASC', viết chuẩn là ASCC)." },
+        { k: "b", text: "Để xây dựng ASCC, các nước ASEAN cần tạo dựng nền văn hóa chung nhất.", ans: false, explain: "Đáp án gốc: S." },
+        { k: "c", text: "Mục tiêu của ASCC nhằm phát triển con người, gắn kết xã hội, tạo dựng bản sắc.", ans: true, explain: "Đáp án gốc: Đ." },
+        { k: "d", text: "Hợp tác văn hóa - xã hội là nội dung quan trọng nhất trong hợp tác của ASEAN.", ans: false, explain: "Đáp án gốc: S." }
+      ],
+      answerSource: "original"
+    },
+    {
+      id: "LS12-B5-DS-15", label: "Đ/S Câu 15", subjectId: "lichsu12", topicId: "ls12-cd2",
+      lessonId: "ls12-b5", sectionId: "ls12-b5-s2", type: "tf", passageId: "ls12-b5-p15",
+      q: "Đọc tư liệu và chọn Đúng hoặc Sai:",
+      items: [
+        { k: "a", text: "Ba đoạn tư liệu nêu trên đề cập đến ba trụ cột của Cộng đồng ASEAN.", ans: true, explain: "Đáp án gốc: Đ." },
+        { k: "b", text: "Cộng đồng Chính trị - An ninh hướng tới xây dựng liên minh quân sự.", ans: false, explain: "Đáp án gốc: S." },
+        { k: "c", text: "Cộng đồng Kinh tế thúc đẩy sự hợp tác kinh tế giữa các nước ASEAN.", ans: true, explain: "Đáp án gốc: Đ." },
+        { k: "d", text: "Cộng đồng Văn hóa - Xã hội thúc đẩy một ASEAN có chung bản sắc.", ans: true, explain: "Đáp án gốc: Đ." }
+      ],
+      answerSource: "original"
+    }
+  ]
+};
+
+function makeDefaultData() {
+  return {
+    version: 3,
+    subjects: [
+      {
+        id: "ktpl12",
+        name: "Giáo dục Kinh tế và Pháp luật 12",
+        shortName: "KTPL 12",
+        description: "Môn chính — tự nhận lại toàn bộ dữ liệu KTPL 12 đã lưu trên trình duyệt hoặc khôi phục từ tệp sao lưu.",
+        topics: []
+      },
+      JSON.parse(JSON.stringify(LICHSU12_SEED.subject))
+    ],
+    passages: JSON.parse(JSON.stringify(LICHSU12_SEED.passages)),
+    questions: JSON.parse(JSON.stringify(LICHSU12_SEED.questions))
+  };
+}
+
+function defaultState() {
+  return {
+    data: makeDefaultData(),
+    progress: { answered: {}, mistakes: {}, studiedLessons: {}, studiedSections: {}, importantNodes: {}, history: [], recent: [] },
+    settings: { theme: "light", activeSubject: "lichsu12" },
+    examDraft: null
+  };
+}
+
+function mergeSeedIfMissing(state, seed) {
+  var exists = state.data.subjects.some(function(s) { return s.id === seed.subject.id; });
+  if (exists) return false;
+  state.data.subjects.push(JSON.parse(JSON.stringify(seed.subject)));
+  Object.keys(seed.passages).forEach(function(k) {
+    state.data.passages[k] = seed.passages[k];
+  });
+  var exIds = {};
+  state.data.questions.forEach(function(q) { exIds[q.id] = true; });
+  seed.questions.forEach(function(q) {
+    if (!exIds[q.id]) state.data.questions.push(JSON.parse(JSON.stringify(q)));
+  });
+  state.progress.recent.unshift({ ts: Date.now(), text: "Đã thêm sẵn môn " + seed.subject.name });
+  return true;
+}
+
+function normalizeState(parsed) {
+  var def = defaultState();
+  parsed.data = parsed.data || def.data;
+  if (!Array.isArray(parsed.data.subjects)) parsed.data.subjects = [];
+  parsed.data.subjects.forEach(function(s) {
+    if (!Array.isArray(s.topics)) s.topics = [];
+    s.topics.forEach(function(t) {
+      if (!Array.isArray(t.lessons)) t.lessons = [];
+      t.lessons.forEach(function(l) {
+        if (!Array.isArray(l.sections)) l.sections = [];
+      });
+    });
+  });
+  parsed.data.passages = parsed.data.passages || {};
+  if (!Array.isArray(parsed.data.questions)) parsed.data.questions = [];
+  parsed.progress = parsed.progress || {};
+  if (!Array.isArray(parsed.progress.recent)) parsed.progress.recent = [];
+  if (!Array.isArray(parsed.progress.history)) parsed.progress.history = [];
+  parsed.progress.answered = parsed.progress.answered || {};
+  parsed.progress.mistakes = parsed.progress.mistakes || {};
+  parsed.progress.studiedLessons = parsed.progress.studiedLessons || {};
+  parsed.progress.studiedSections = parsed.progress.studiedSections || {};
+  parsed.progress.importantNodes = parsed.progress.importantNodes || {};
+  parsed.settings = parsed.settings || def.settings;
+  var merged = mergeSeedIfMissing(parsed, LICHSU12_SEED);
+  if (!parsed.data.subjects.length) parsed.data = makeDefaultData();
+  var foundAct = parsed.data.subjects.some(function(s) { return s.id === parsed.settings.activeSubject; });
+  if (!foundAct) parsed.settings.activeSubject = parsed.data.subjects[0].id;
+  return { state: parsed, merged: merged };
+}
+
+function loadState() {
+  try {
+    var raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return defaultState();
+    var parsed = JSON.parse(raw);
+    var res = normalizeState(parsed);
+    if (res.merged) {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(res.state)); } catch (err) {}
+    }
+    return res.state;
+  } catch (err) {
+    return defaultState();
+  }
+}
+
+var State = loadState();
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(State)); }
+  catch (err) { toast("Không lưu được vào trình duyệt.", "bad"); }
+}
+
+function $(id) { return document.getElementById(id); }
+function esc(s) {
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function(c) {
+    if (c === "&") return "&amp;";
+    if (c === "<") return "&lt;";
+    if (c === ">") return "&gt;";
+    if (c === '"') return "&quot;";
+    return "&#39;";
+  });
+}
+function fmtTime(ts) {
+  return new Date(ts).toLocaleString("vi-VN", { hour12: false, day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" });
+}
+function fmtSec(sec) {
+  var m = Math.floor(Math.max(0, sec) / 60);
+  var s = Math.max(0, sec) % 60;
+  return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+}
+function shuffle(arr) {
+  var a = arr.slice();
+  for (var i = a.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+function normText(s) { return String(s == null ? "" : s).trim().toLowerCase().replace(/\s+/g, " "); }
+function toast(msg, kind) {
+  var el = document.createElement("div");
+  el.className = "toast " + (kind || "");
+  el.textContent = msg;
+  $("toasts").appendChild(el);
+  setTimeout(function() { el.remove(); }, 3000);
+}
+function logRecent(text) {
+  State.progress.recent.unshift({ ts: Date.now(), text: text });
+  if (State.progress.recent.length > 25) State.progress.recent.length = 25;
+}
+
+function getSubjects() { return State.data.subjects; }
+function getActiveSubject() {
+  for (var i = 0; i < State.data.subjects.length; i++) {
+    if (State.data.subjects[i].id === State.settings.activeSubject) return State.data.subjects[i];
+  }
+  return State.data.subjects[0];
+}
+function getSubjectName(id) {
+  for (var i = 0; i < State.data.subjects.length; i++) {
+    if (State.data.subjects[i].id === id) return State.data.subjects[i].shortName || State.data.subjects[i].name;
+  }
+  return id || "";
+}
+function findTopic(id) {
+  for (var i = 0; i < State.data.subjects.length; i++) {
+    var s = State.data.subjects[i];
+    for (var j = 0; j < s.topics.length; j++) {
+      if (s.topics[j].id === id) return { subject: s, topic: s.topics[j] };
+    }
+  }
+  return null;
+}
+function findLesson(id) {
+  for (var i = 0; i < State.data.subjects.length; i++) {
+    var s = State.data.subjects[i];
+    for (var j = 0; j < s.topics.length; j++) {
+      var t = s.topics[j];
+      for (var k = 0; k < t.lessons.length; k++) {
+        if (t.lessons[k].id === id) return { subject: s, topic: t, lesson: t.lessons[k] };
+      }
+    }
+  }
+  return null;
+}
+function findSection(id) {
+  for (var i = 0; i < State.data.subjects.length; i++) {
+    var s = State.data.subjects[i];
+    for (var j = 0; j < s.topics.length; j++) {
+      var t = s.topics[j];
+      for (var k = 0; k < t.lessons.length; k++) {
+        var l = t.lessons[k];
+        var secs = l.sections || [];
+        for (var m = 0; m < secs.length; m++) {
+          if (secs[m].id === id) return { subject: s, topic: t, lesson: l, section: secs[m] };
+        }
+      }
+    }
+  }
+  return null;
+}
+function getQ(id) {
+  for (var i = 0; i < State.data.questions.length; i++) {
+    if (State.data.questions[i].id === id) return State.data.questions[i];
+  }
+  return null;
+}
+function getPassage(id) { return id ? (State.data.passages[id] || "") : ""; }
+function questionsOfSubject(sid) {
+  return State.data.questions.filter(function(q) { return q.subjectId === sid; });
+}
+function countItems(list) {
+  return list.reduce(function(sum, q) {
+    return sum + (q.type === "tf" ? ((q.items && q.items.length) || 4) : 1);
+  }, 0);
+}
+function hasConfirmedAnswer(q) {
+  if (q.type === "single") return Number.isInteger(q.ans);
+  if (q.type === "multi") return Array.isArray(q.ans) && q.ans.length > 0;
+  if (q.type === "tf") return Array.isArray(q.items) && q.items.every(function(it) { return typeof it.ans === "boolean"; });
+  if (q.type === "fill" || q.type === "short") return Boolean(String(q.ans == null ? "" : q.ans).trim());
+  return false;
+}
+function answerSourceBadge(q) {
+  if (!hasConfirmedAnswer(q)) return '<span class="pill">Chưa có đáp án</span>';
+  if (q.answerSource === "original") return '<span class="pill amber">★ Đáp án gốc</span>';
+  if (q.answerSource === "user") return '<span class="pill purple">✎ Tự chỉnh sửa</span>';
+  return '<span class="pill blue">Gợi ý chuẩn THPT</span>';
+}
+function evaluateQuestion(q, val) {
+  if (!hasConfirmedAnswer(q)) return { gradable: false, correct: null, answered: val !== undefined && val !== null && val !== "" };
+  if (q.type === "single") {
+    var okS = Number.isInteger(val);
+    return { gradable: true, answered: okS, correct: okS && val === q.ans };
+  }
+  if (q.type === "multi") {
+    var arr = Array.isArray(val) ? val.slice().sort() : [];
+    var exp = q.ans.slice().sort();
+    var eq = arr.length > 0 && arr.length === exp.length && arr.every(function(x, i) { return x === exp[i]; });
+    return { gradable: true, answered: arr.length > 0, correct: eq };
+  }
+  if (q.type === "tf") {
+    var map = val || {};
+    var right = 0, ac = 0;
+    q.items.forEach(function(it) {
+      if (typeof map[it.k] === "boolean") {
+        ac++;
+        if (map[it.k] === it.ans) right++;
+      }
+    });
+    return { gradable: true, answered: ac > 0, correct: ac === q.items.length && right === q.items.length, rightItems: right, totalItems: q.items.length };
+  }
+  if (q.type === "fill" || q.type === "short") {
+    var hasT = Boolean(String(val == null ? "" : val).trim());
+    var acc = String(q.ans).split("|").map(normText);
+    return { gradable: true, answered: hasT, correct: hasT && acc.indexOf(normText(val)) >= 0 };
+  }
+  return { gradable: false, answered: Boolean(String(val == null ? "" : val).trim()), correct: null };
+}
+function recordAnswer(q, val, res) {
+  if (!res.gradable || !res.answered) return;
+  var prev = State.progress.answered[q.id] || { attempts: 0, wrongCount: 0 };
+  State.progress.answered[q.id] = {
+    correct: res.correct, attempts: prev.attempts + 1,
+    wrongCount: prev.wrongCount + (res.correct ? 0 : 1),
+    lastAt: Date.now(), lastVal: val, rightItems: res.rightItems, totalItems: res.totalItems
+  };
+  if (!res.correct) {
+    var m = State.progress.mistakes[q.id];
+    State.progress.mistakes[q.id] = {
+      firstWrongAt: m ? m.firstWrongAt : Date.now(),
+      lastWrongAt: Date.now(), wrongCount: (m ? m.wrongCount : 0) + 1, mastered: false
+    };
+  } else if (State.progress.mistakes[q.id]) {
+    State.progress.mistakes[q.id].mastered = true;
+  }
+}
+
+var App = {
+  view: "home",
+  collapsed: {},
+  showSummary: {},
+  bankFilter: { kw: "", topicId: "", lessonId: "", sectionId: "", type: "", studied: "", status: "", source: "" },
+  bankPage: 1,
+  manageTab: "pack",
+  mistakeFilter: "unmastered",
+  statFilter: { topicId: "", lessonId: "" },
+  practice: null,
+  exam: null,
+  pendingImport: null,
+  _timer: null,
+  _deb: null,
+  _currKw: "",
+
+  init: function() {
+    document.documentElement.setAttribute("data-theme", State.settings.theme || "light");
+    $("themeBtn").textContent = State.settings.theme === "dark" ? "☀️" : "🌙";
+    this.syncChrome();
+    this.render();
+  },
+  syncChrome: function() {
+    var sub = getActiveSubject();
+    var opts = getSubjects().map(function(s) {
+      return '<option value="' + esc(s.id) + '"' + (s.id === sub.id ? " selected" : "") + ">" + esc(s.shortName || s.name) + "</option>";
+    }).join("");
+    $("subjectSwitch").innerHTML = opts;
+    var qs = questionsOfSubject(sub.id);
+    var total = qs.length;
+    var done = qs.filter(function(q) { return !!State.progress.answered[q.id]; }).length;
+    var pct = total ? Math.round(done * 100 / total) : 0;
+    var unm = Object.keys(State.progress.mistakes).filter(function(id) {
+      var q = getQ(id);
+      return !State.progress.mistakes[id].mastered && q && q.subjectId === sub.id;
+    }).length;
+    $("nb-total").textContent = total;
+    $("nb-wrong").textContent = unm;
+    $("nb-wrong").style.display = unm ? "inline-flex" : "none";
+    $("topProgTxt").textContent = pct + "%";
+    $("topProgBar").style.width = pct + "%";
+    $("footCount").textContent = getSubjects().length + " môn • " + State.data.questions.length + " câu tổng";
+    var navs = document.querySelectorAll(".nav-item");
+    for (var i = 0; i < navs.length; i++) {
+      navs[i].classList.toggle("active", navs[i].getAttribute("data-view") === this.view);
+    }
+  },
+  toggleSidebar: function(open) {
+    $("sidebar").classList.toggle("open", open);
+    $("backdrop").classList.toggle("show", open);
+  },
+  toggleTheme: function() {
+    var next = State.settings.theme === "dark" ? "light" : "dark";
+    State.settings.theme = next;
+    document.documentElement.setAttribute("data-theme", next);
+    $("themeBtn").textContent = next === "dark" ? "☀️" : "🌙";
+    saveState();
+  },
+  selectSubject: function(id) {
+    State.settings.activeSubject = id;
+    this.bankFilter = { kw: "", topicId: "", lessonId: "", sectionId: "", type: "", studied: "", status: "", source: "" };
+    this.statFilter = { topicId: "", lessonId: "" };
+    this.bankPage = 1;
+    this.practice = null;
+    saveState(); this.syncChrome(); this.render();
+  },
+  go: function(view) {
+    this.view = view;
+    this.toggleSidebar(false);
+    this.syncChrome();
+    this.render();
+    window.scrollTo(0, 0);
+  },
+  doGlobalSearch: function() {
+    this.bankFilter.kw = $("globalSearch").value.trim();
+    this.bankPage = 1;
+    this.go("bank");
+  },
+  openModal: function(html) { $("modalBody").innerHTML = html; $("modalBg").classList.add("show"); },
+  closeModal: function() { $("modalBg").classList.remove("show"); $("modalBody").innerHTML = ""; },
+
+  render: function() {
+    var html = "";
+    if (this.view === "home") html = this.renderHome();
+    else if (this.view === "curriculum") html = this.renderCurriculum();
+    else if (this.view === "bank") html = this.renderBank();
+    else if (this.view === "practice") html = this.renderPractice();
+    else if (this.view === "exam") html = this.renderExam();
+    else if (this.view === "mistakes") html = this.renderMistakes();
+    else if (this.view === "stats") html = this.renderStats();
+    else if (this.view === "manage") html = this.renderManage();
+    else html = this.renderHome();
+    $("view").innerHTML = html;
+    this.syncChrome();
+  },
+
+  renderHome: function() {
+    var sub = getActiveSubject();
+    var qs = questionsOfSubject(sub.id);
+    var totalQ = qs.length;
+    var totalItems = countItems(qs);
+    var doneQs = qs.filter(function(q) { return !!State.progress.answered[q.id]; });
+    var rightQs = doneQs.filter(function(q) { return State.progress.answered[q.id].correct; });
+    var pct = totalQ ? Math.round(doneQs.length * 100 / totalQ) : 0;
+    var unm = Object.keys(State.progress.mistakes).filter(function(id) {
+      var q = getQ(id);
+      return !State.progress.mistakes[id].mastered && q && q.subjectId === sub.id;
+    }).length;
+    var lessonCount = sub.topics.reduce(function(a, t) { return a + t.lessons.length; }, 0);
+
+    var recentHtml = State.progress.recent.length
+      ? State.progress.recent.slice(0, 7).map(function(r) {
+          return '<div style="display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--border);font-size:13.5px">' +
+            "<span>" + esc(r.text) + "</span>" +
+            '<span class="muted" style="white-space:nowrap">' + fmtTime(r.ts) + "</span></div>";
+        }).join("")
+      : '<div class="muted" style="padding:10px 0">Chưa có hoạt động gần đây.</div>';
+
+    var cards = getSubjects().map(function(s) {
+      var sqs = questionsOfSubject(s.id);
+      var sd = sqs.filter(function(q) { return !!State.progress.answered[q.id]; }).length;
+      var sp = sqs.length ? Math.round(sd * 100 / sqs.length) : 0;
+      var lt = s.topics.reduce(function(a, t) { return a + t.lessons.length; }, 0);
+      var isAct = s.id === sub.id;
+      return '<div class="card ' + (isAct ? "subject-active" : "") + '" style="cursor:pointer;margin-top:0" onclick="App.selectSubject(\'' + esc(s.id) + '\');App.go(\'curriculum\')">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px">' +
+        '<strong style="font-size:16px">' + esc(s.name) + "</strong>" +
+        '<span class="pill ' + (isAct ? "blue" : "") + '">' + (isAct ? "Đang học" : "Chọn môn") + "</span></div>" +
+        '<div class="muted mb-3">' + esc(s.description || "") + "</div>" +
+        '<div style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px">' +
+        '<span class="pill">' + s.topics.length + " chủ đề</span>" +
+        '<span class="pill">' + lt + " bài học</span>" +
+        '<span class="pill">' + sqs.length + " câu hỏi</span></div>" +
+        '<div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:600;margin-bottom:6px">' +
+        "<span>Tiến độ</span><span>" + sd + "/" + sqs.length + " (" + sp + "%)</span></div>" +
+        '<div class="progress-bar"><span style="width:' + sp + '%"></span></div></div>';
+    }).join("");
+
+    return '<div class="hero"><div><h2>Đang học: ' + esc(sub.name) + "</h2>" +
+      "<p>Bạn có thể học KTPL 12, Lịch sử 12 và thêm bao nhiêu môn khác tùy thích ngay trong 1 tệp này.</p></div>" +
+      '<div class="row-actions">' +
+      '<button class="btn btn-white btn-lg" onclick="App.continueStudy()">▶ Tiếp tục ôn tập</button>' +
+      '<button class="btn btn-outline-white btn-lg" onclick="App.openNewSubjectModal()">＋ Thêm môn mới</button></div></div>' +
+      '<div class="grid grid-4 mb-3">' +
+      '<div class="stat-card blue"><div class="stat-label">Tổng câu (' + esc(sub.shortName) + ')</div><div class="stat-value">' + totalQ + '</div><div class="stat-sub">' + sub.topics.length + " chủ đề • " + lessonCount + " bài • " + totalItems + " ý chấm</div></div>" +
+      '<div class="stat-card green"><div class="stat-label">Đã hoàn thành</div><div class="stat-value">' + doneQs.length + '</div><div class="stat-sub">' + pct + "% • " + rightQs.length + " câu đúng</div></div>" +
+      '<div class="stat-card"><div class="stat-label">Chưa làm</div><div class="stat-value">' + (totalQ - doneQs.length) + '</div><div class="stat-sub">Trong môn đang chọn</div></div>' +
+      '<div class="stat-card amber"><div class="stat-label">Câu sai cần ôn</div><div class="stat-value">' + unm + '</div><div class="stat-sub"><a href="#" onclick="App.go(\'mistakes\');return false">Mở sổ câu sai →</a></div></div></div>' +
+      '<div class="card"><div class="card-title"><span>Danh sách các môn học (' + getSubjects().length + ' môn)</span><button class="btn btn-secondary btn-sm" onclick="App.openNewSubjectModal()">＋ Thêm môn mới</button></div><div class="grid grid-2">' + cards + "</div></div>" +
+      '<div class="card mt-4"><div class="card-title">Hoạt động gần đây</div>' + recentHtml + "</div>";
+  },
+
+  continueStudy: function() {
+    var sub = getActiveSubject();
+    var qs = questionsOfSubject(sub.id);
+    var undone = qs.filter(function(q) { return !State.progress.answered[q.id]; });
+    if (undone.length) {
+      this.startPracticeSession({ title: "Tiếp tục " + sub.shortName, mode: "continue", list: undone.slice(0, 20), shuffleQ: false, shuffleOpt: false });
+    } else if (qs.length) {
+      this.startPracticeSession({ title: "Ôn lại " + sub.shortName, mode: "all", list: shuffle(qs).slice(0, 20), shuffleQ: true, shuffleOpt: false });
+    } else {
+      toast("Môn này chưa có câu hỏi. Hãy thêm hoặc khôi phục sao lưu ở mục Quản lý dữ liệu!", "warn");
+    }
+  },
+
+  openNewSubjectModal: function() {
+    this.openModal(
+      '<div class="modal-head"><h3>Thêm môn học mới</h3><button class="btn btn-ghost btn-sm" onclick="App.closeModal()">✕</button></div>' +
+      '<div class="field"><label>Tên môn học (VD: Địa lí 12, Ngữ văn 12...)</label><input class="input" id="nsName" placeholder="Nhập tên môn học..."></div>' +
+      '<div class="field"><label>Tên viết tắt hiển thị ngắn</label><input class="input" id="nsShort" placeholder="Tùy chọn"></div>' +
+      '<div class="field"><label>Mô tả ngắn</label><input class="input" id="nsDesc" placeholder="VD: Ôn thi tốt nghiệp THPT"></div>' +
+      '<div class="row-actions" style="justify-content:flex-end"><button class="btn btn-secondary" onclick="App.closeModal()">Hủy</button><button class="btn btn-primary" onclick="App.createSubject()">✓ Tạo môn học</button></div>'
+    );
+  },
+  createSubject: function() {
+    var name = $("nsName").value.trim();
+    if (!name) return toast("Vui lòng nhập tên môn học!", "warn");
+    var id = "sub-" + Date.now().toString(36);
+    State.data.subjects.push({ id: id, name: name, shortName: $("nsShort").value.trim() || name, description: $("nsDesc").value.trim(), topics: [] });
+    State.settings.activeSubject = id;
+    logRecent("Tạo môn học mới: " + name);
+    saveState(); this.closeModal(); toast("Đã tạo môn " + name + "!", "ok"); this.go("curriculum");
+  },
+  deleteCurrentSubject: function() {
+    var sub = getActiveSubject();
+    if (getSubjects().length <= 1) return toast("Cần giữ lại ít nhất 1 môn học.", "warn");
+    if (!confirm("Xóa môn '" + sub.name + "' cùng toàn bộ câu hỏi của môn này?")) return;
+    State.data.questions = State.data.questions.filter(function(q) { return q.subjectId !== sub.id; });
+    State.data.subjects = State.data.subjects.filter(function(s) { return s.id !== sub.id; });
+    State.settings.activeSubject = State.data.subjects[0].id;
+    saveState(); toast("Đã xóa môn học.", "ok"); this.go("home");
+  },
+  openNewTopicModal: function() {
+    this.openModal(
+      '<div class="modal-head"><h3>Thêm Chủ đề / Chương mới</h3><button class="btn btn-ghost btn-sm" onclick="App.closeModal()">✕</button></div>' +
+      '<div class="field"><label>Mã (VD: Chủ đề 1, Chương 1)</label><input class="input" id="ntCode" value="Chủ đề mới"></div>' +
+      '<div class="field"><label>Tên chủ đề / chương</label><input class="input" id="ntTitle" placeholder="Nhập tên..."></div>' +
+      '<div class="row-actions" style="justify-content:flex-end"><button class="btn btn-secondary" onclick="App.closeModal()">Hủy</button><button class="btn btn-primary" onclick="App.createTopic()">✓ Thêm</button></div>'
+    );
+  },
+  createTopic: function() {
+    var title = $("ntTitle").value.trim();
+    if (!title) return toast("Vui lòng nhập tên chủ đề!", "warn");
+    var sub = getActiveSubject();
+    sub.topics.push({ id: "t-" + Date.now().toString(36), code: $("ntCode").value.trim() || "Chủ đề", title: title, lessons: [] });
+    saveState(); this.closeModal(); toast("Đã thêm chủ đề mới!", "ok"); this.render();
+  },
+  openNewLessonModal: function(topicId) {
+    this.openModal(
+      '<div class="modal-head"><h3>Thêm Bài học mới</h3><button class="btn btn-ghost btn-sm" onclick="App.closeModal()">✕</button></div>' +
+      '<div class="field"><label>Mã bài (VD: Bài 1)</label><input class="input" id="nlCode" value="Bài mới"></div>' +
+      '<div class="field"><label>Tên bài học</label><input class="input" id="nlTitle" placeholder="Nhập tên bài..."></div>' +
+      '<div class="field"><label>Tóm tắt kiến thức trọng tâm (tùy chọn)</label><textarea class="input" id="nlSum" placeholder="Ghi ý chính cần nhớ..."></textarea></div>' +
+      '<div class="row-actions" style="justify-content:flex-end"><button class="btn btn-secondary" onclick="App.closeModal()">Hủy</button><button class="btn btn-primary" onclick="App.createLesson(\'' + esc(topicId) + '\')">✓ Thêm</button></div>'
+    );
+  },
+  createLesson: function(topicId) {
+    var title = $("nlTitle").value.trim();
+    if (!title) return toast("Vui lòng nhập tên bài học!", "warn");
+    var ft = findTopic(topicId);
+    if (!ft) return;
+    var lid = "l-" + Date.now().toString(36);
+    ft.topic.lessons.push({
+      id: lid, code: $("nlCode").value.trim() || "Bài", title: title,
+      summary: $("nlSum").value.trim(),
+      sections: [{ id: lid + "-s1", title: "Câu hỏi ôn tập" }]
+    });
+    saveState(); this.closeModal(); toast("Đã thêm bài học mới!", "ok"); this.render();
+  },
+
+  renderCurriculum: function() {
+    var sub = getActiveSubject();
+    var kw = (this._currKw || "").toLowerCase();
+    var treeHtml = sub.topics.map(function(t) {
+      var isCol = !!App.collapsed[t.id];
+      var tqs = State.data.questions.filter(function(q) { return q.topicId === t.id; });
+      var tDone = tqs.filter(function(q) { return !!State.progress.answered[q.id]; }).length;
+      var lHtml = t.lessons.map(function(l) {
+        var lqs = State.data.questions.filter(function(q) { return q.lessonId === l.id; });
+        var lDone = lqs.filter(function(q) { return !!State.progress.answered[q.id]; }).length;
+        var lPct = lqs.length ? Math.round(lDone * 100 / lqs.length) : 0;
+        var studied = !!State.progress.studiedLessons[l.id];
+        var imp = !!State.progress.importantNodes[l.id];
+        var showSum = App.showSummary[l.id] !== false;
+        var secs = (l.sections || []).filter(function(sec) {
+          return !kw || (sec.title + " " + l.title + " " + t.title + " " + (l.summary || "")).toLowerCase().indexOf(kw) >= 0;
+        });
+        if (kw && !secs.length && (l.title + " " + l.code + " " + (l.summary || "")).toLowerCase().indexOf(kw) < 0) return "";
+        var sHtml = secs.map(function(sec) {
+          var sqs = State.data.questions.filter(function(q) { return q.sectionId === sec.id; });
+          var sd = sqs.filter(function(q) { return !!State.progress.answered[q.id]; }).length;
+          var ss = !!State.progress.studiedSections[sec.id];
+          var si = !!State.progress.importantNodes[sec.id];
+          return '<div class="section-row"><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">' +
+            '<input type="checkbox"' + (ss ? " checked" : "") + ' onchange="App.toggleStudied(\'section\',\'' + esc(sec.id) + '\',this.checked)">' +
+            '<span style="font-size:14px;font-weight:600;' + (ss ? "text-decoration:line-through;color:var(--text-3)" : "") + '">' + esc(sec.title) + "</span>" +
+            '<span class="pill">' + sd + "/" + sqs.length + " câu</span></div>" +
+            '<div class="row-actions">' +
+            '<button class="btn btn-ghost btn-sm" onclick="App.toggleImportant(\'' + esc(sec.id) + '\')">' + (si ? "⭐" : "☆") + "</button>" +
+            '<button class="btn btn-secondary btn-sm" onclick="App.practiceScope(\'section\',\'' + esc(sec.id) + '\')">Luyện mục</button>' +
+            '<button class="btn btn-ghost btn-sm" onclick="App.filterBankBy(\'' + esc(sec.id) + '\')">Xem câu</button></div></div>';
+        }).join("");
+        return '<div class="lesson-box"><div class="lesson-head"><div class="lesson-title">' +
+          '<input type="checkbox"' + (studied ? " checked" : "") + ' onchange="App.toggleStudied(\'lesson\',\'' + esc(l.id) + '\',this.checked)">' +
+          '<span class="pill blue">' + esc(l.code) + "</span><span>" + esc(l.title) + "</span>" +
+          (imp ? '<span class="pill amber">⭐</span>' : "") + "</div>" +
+          '<div class="row-actions">' +
+          (l.summary ? '<button class="btn btn-ghost btn-sm" onclick="App.toggleSummary(\'' + esc(l.id) + '\')">' + (showSum ? "Ẩn lý thuyết" : "📖 Lý thuyết") + "</button>" : "") +
+          '<span class="pill ' + (lPct === 100 ? "green" : "") + '">' + lDone + "/" + lqs.length + "</span>" +
+          '<button class="btn btn-ghost btn-sm" onclick="App.toggleImportant(\'' + esc(l.id) + '\')">' + (imp ? "Bỏ ⭐" : "☆") + "</button>" +
+          '<button class="btn btn-primary btn-sm" onclick="App.practiceScope(\'lesson\',\'' + esc(l.id) + '\')">Luyện cả bài</button></div></div>' +
+          (l.summary && showSum ? '<div class="summary-box"><div class="passage-label" style="color:var(--success)">📖 Kiến thức trọng tâm</div>' + esc(l.summary) + "</div>" : "") +
+          '<div class="section-list">' + sHtml + "</div></div>";
+      }).join("");
+      if (kw && !lHtml.trim()) return "";
+      return '<div class="tree-chapter ' + (isCol ? "collapsed" : "") + '"><div class="tree-ch-head" onclick="App.toggleChapter(\'' + esc(t.id) + '\')">' +
+        '<span class="tree-arrow">▼</span><span class="pill purple">' + esc(t.code) + "</span>" +
+        '<strong style="font-size:15.5px">' + esc(t.title) + "</strong>" +
+        '<span class="pill" style="margin-left:auto">' + tDone + "/" + tqs.length + " câu</span>" +
+        '<button class="btn btn-ghost btn-sm" onclick="event.stopPropagation();App.openNewLessonModal(\'' + esc(t.id) + '\')">＋ Thêm bài</button>' +
+        '<button class="btn btn-secondary btn-sm" onclick="event.stopPropagation();App.practiceScope(\'topic\',\'' + esc(t.id) + '\')">Luyện chủ đề</button></div>' +
+        '<div class="tree-ch-body">' + (lHtml || '<div class="muted">Chưa có bài học nào. Bấm “＋ Thêm bài” để tạo nhé!</div>') + "</div></div>";
+    }).join("");
+
+    return '<div class="page-head"><div><div class="page-title">Kiến thức &amp; Chương — ' + esc(sub.name) + '</div><div class="page-desc">Tự do thêm chủ đề, bài học mới và xem lý thuyết trọng tâm.</div></div>' +
+      '<div class="row-actions">' +
+      '<input class="input" style="width:200px" placeholder="Tìm từ khóa..." value="' + esc(this._currKw) + '" oninput="App._currKw=this.value;App.render()">' +
+      '<button class="btn btn-primary btn-sm" onclick="App.openNewTopicModal()">＋ Thêm chủ đề</button>' +
+      '<button class="btn btn-secondary btn-sm" onclick="App.setAllCollapsed(false)">Mở hết</button>' +
+      '<button class="btn btn-secondary btn-sm" onclick="App.setAllCollapsed(true)">Thu gọn</button>' +
+      '<button class="btn btn-danger btn-sm" onclick="App.deleteCurrentSubject()">Xóa môn</button></div></div>' +
+      (treeHtml || '<div class="card empty">Chưa có chủ đề nào trong môn này. Hãy bấm <strong>＋ Thêm chủ đề</strong> hoặc vào <strong>Quản lý dữ liệu</strong> để nạp bài/khôi phục sao lưu nhé!</div>');
+  },
+  toggleChapter: function(id) { this.collapsed[id] = !this.collapsed[id]; this.render(); },
+  toggleSummary: function(id) { this.showSummary[id] = this.showSummary[id] === false ? true : false; this.render(); },
+  setAllCollapsed: function(v) { getActiveSubject().topics.forEach(function(t) { App.collapsed[t.id] = v; }); this.render(); },
+  toggleImportant: function(id) { State.progress.importantNodes[id] = !State.progress.importantNodes[id]; saveState(); this.render(); },
+  toggleStudied: function(k, id, c) {
+    if (k === "lesson") State.progress.studiedLessons[id] = c;
+    else State.progress.studiedSections[id] = c;
+    saveState(); this.render();
+  },
+  practiceScope: function(kind, id) {
+    var list = [], title = "";
+    if (kind === "section") {
+      var fs = findSection(id);
+      list = State.data.questions.filter(function(q) { return q.sectionId === id; });
+      title = fs ? fs.lesson.code + " — " + fs.section.title : "Luyện mục";
+    } else if (kind === "lesson") {
+      var fl = findLesson(id);
+      list = State.data.questions.filter(function(q) { return q.lessonId === id; });
+      title = fl ? fl.lesson.code + ": " + fl.lesson.title : "Luyện bài";
+    } else {
+      var ft = findTopic(id);
+      list = State.data.questions.filter(function(q) { return q.topicId === id; });
+      title = ft ? ft.topic.code + ": " + ft.topic.title : "Luyện chủ đề";
+    }
+    if (!list.length) return toast("Chưa có câu hỏi trong mục này.", "warn");
+    this.startPracticeSession({ title: title, mode: kind, list: list, shuffleQ: false, shuffleOpt: false });
+  },
+  filterBankBy: function(sid) {
+    var f = findSection(sid);
+    this.bankFilter = { kw: "", topicId: f ? f.topic.id : "", lessonId: f ? f.lesson.id : "", sectionId: sid, type: "", studied: "", status: "", source: "" };
+    this.bankPage = 1; this.go("bank");
+  },
+
+  filteredBank: function() {
+    var sub = getActiveSubject(), f = this.bankFilter, kw = f.kw.trim().toLowerCase();
+    return State.data.questions.filter(function(q) {
+      if (q.subjectId !== sub.id) return false;
+      if (f.topicId && q.topicId !== f.topicId) return false;
+      if (f.lessonId && q.lessonId !== f.lessonId) return false;
+      if (f.sectionId && q.sectionId !== f.sectionId) return false;
+      if (f.type && q.type !== f.type) return false;
+      var ans = State.progress.answered[q.id];
+      if (f.studied === "done" && !ans) return false;
+      if (f.studied === "todo" && ans) return false;
+      if (f.status === "correct" && (!ans || !ans.correct)) return false;
+      if (f.status === "wrong" && (!ans || ans.correct)) return false;
+      if (f.source === "original" && q.answerSource !== "original") return false;
+      if (f.source === "suggested" && q.answerSource !== "suggested") return false;
+      if (f.source === "none" && hasConfirmedAnswer(q)) return false;
+      if (kw) {
+        var hay = [q.id, q.label, q.q, getPassage(q.passageId), (q.opts || []).join(" "), (q.items || []).map(function(i) { return i.text; }).join(" "), q.explain || ""].join(" ").toLowerCase();
+        if (hay.indexOf(kw) < 0) return false;
+      }
+      return true;
+    });
+  },
+  renderBank: function() {
+    var sub = getActiveSubject(), f = this.bankFilter, topics = sub.topics;
+    var lessons = topics.reduce(function(a, t) { return a.concat(t.lessons); }, []);
+    var list = this.filteredBank(), pageSize = 15;
+    var totalPages = Math.max(1, Math.ceil(list.length / pageSize));
+    if (this.bankPage > totalPages) this.bankPage = totalPages;
+    var slice = list.slice((this.bankPage - 1) * pageSize, this.bankPage * pageSize);
+
+    var cards = slice.map(function(q) {
+      var l = findLesson(q.lessonId), ansRec = State.progress.answered[q.id], p = getPassage(q.passageId), body = "";
+      if (q.type === "single" || q.type === "multi") {
+        var arr = q.type === "single" ? (Number.isInteger(q.ans) ? [q.ans] : []) : (q.ans || []);
+        body = '<div class="opt-list">' + (q.opts || []).map(function(o, i) {
+          return '<div class="opt ' + (arr.indexOf(i) >= 0 ? "correct" : "") + '" style="cursor:default"><span class="opt-key">' + LETTERS[i] + "</span><span>" + esc(o) + "</span></div>";
+        }).join("") + "</div>";
+      } else if (q.type === "tf") {
+        body = '<div class="tf-list">' + (q.items || []).map(function(it) {
+          return '<div class="tf-row"><div class="tf-text"><strong>' + esc(it.k) + ")</strong> " + esc(it.text) + '</div><span class="pill ' + (it.ans === true ? "green" : it.ans === false ? "red" : "") + '">' + (it.ans === true ? "ĐÚNG" : it.ans === false ? "SAI" : "Chưa có") + "</span></div>" +
+            (it.explain ? '<div class="muted" style="padding:0 8px 4px 12px">↳ ' + esc(it.explain) + "</div>" : "");
+        }).join("") + "</div>";
+      } else {
+        body = '<div class="explain-box ok"><strong>Đáp án:</strong> ' + esc(q.ans || "Chưa có đáp án") + "</div>";
+      }
+      return '<div class="q-card"><div class="q-meta"><span class="pill">' + esc(q.id) + '</span><span class="pill blue">' + esc(l ? l.lesson.code : "") + '</span><span class="pill">' + esc(TYPE_LABEL[q.type] || q.type) + "</span>" + answerSourceBadge(q) +
+        (ansRec ? (ansRec.correct ? '<span class="pill green">✓ Đúng</span>' : '<span class="pill red">✗ Sai</span>') : '<span class="pill">Chưa làm</span>') +
+        '<button class="btn btn-ghost btn-sm" style="margin-left:auto" onclick="App.openEditModal(\'' + esc(q.id) + '\')">✎ Sửa</button></div>' +
+        (p ? '<div class="passage-box"><div class="passage-label">Tư liệu</div>' + esc(p) + "</div>" : "") +
+        '<div class="q-stem">' + esc(q.label ? q.label + ": " : "") + esc(q.q) + "</div>" + body +
+        (q.explain ? '<div class="explain-box mt-2"><strong>Giải thích:</strong> ' + esc(q.explain) + "</div>" : "") + "</div>";
+    }).join("");
+
+    return '<div class="page-head"><div><div class="page-title">Ngân hàng câu hỏi — ' + esc(sub.shortName) + " (" + list.length + ' câu)</div><div class="page-desc">Tìm kiếm, lọc và chỉnh sửa câu hỏi.</div></div>' +
+      '<div class="row-actions"><button class="btn btn-primary btn-sm" onclick="App.practiceFilteredBank()">🎯 Luyện nhóm đang lọc</button><button class="btn btn-secondary btn-sm" onclick="App.clearBankFilter()">Xóa lọc</button></div></div>' +
+      '<div class="card mb-3"><div class="filters">' +
+      '<input class="input" style="min-width:190px;flex:2" placeholder="Từ khóa câu hỏi..." value="' + esc(f.kw) + '" oninput="App.bankFilter.kw=this.value;App.bankPage=1;App.renderBankDebounced()">' +
+      '<select class="input" onchange="App.bankFilter.topicId=this.value;App.bankFilter.sectionId=\'\';App.bankPage=1;App.render()"><option value="">Tất cả chủ đề</option>' + topics.map(function(t) { return '<option value="' + esc(t.id) + '"' + (f.topicId === t.id ? " selected" : "") + ">" + esc(t.code) + ": " + esc(t.title) + "</option>"; }).join("") + "</select>" +
+      '<select class="input" onchange="App.bankFilter.lessonId=this.value;App.bankFilter.sectionId=\'\';App.bankPage=1;App.render()"><option value="">Tất cả bài học</option>' + lessons.map(function(l) { return '<option value="' + esc(l.id) + '"' + (f.lessonId === l.id ? " selected" : "") + ">" + esc(l.code) + ": " + esc(l.title) + "</option>"; }).join("") + "</select>" +
+      '<select class="input" onchange="App.bankFilter.type=this.value;App.bankPage=1;App.render()"><option value="">Mọi dạng</option>' + Object.keys(TYPE_LABEL).map(function(k) { return '<option value="' + k + '"' + (f.type === k ? " selected" : "") + ">" + TYPE_LABEL[k] + "</option>"; }).join("") + "</select>" +
+      '<select class="input" onchange="App.bankFilter.status=this.value;App.bankPage=1;App.render()"><option value="">Đúng &amp; Sai</option><option value="correct"' + (f.status === "correct" ? " selected" : "") + '>Đúng</option><option value="wrong"' + (f.status === "wrong" ? " selected" : "") + ">Sai</option></select>" +
+      '<select class="input" onchange="App.bankFilter.source=this.value;App.bankPage=1;App.render()"><option value="">Mọi nguồn đáp án</option><option value="original"' + (f.source === "original" ? " selected" : "") + '>★ Đáp án gốc</option><option value="suggested"' + (f.source === "suggested" ? " selected" : "") + '>Gợi ý chuẩn THPT</option><option value="none"' + (f.source === "none" ? " selected" : "") + ">Chưa có đáp án</option></select></div></div>" +
+      (cards || '<div class="card empty">Không có câu hỏi nào khớp bộ lọc.</div>') +
+      (totalPages > 1 ? '<div class="row-actions mt-4" style="justify-content:center"><button class="btn btn-secondary btn-sm"' + (this.bankPage <= 1 ? " disabled" : "") + ' onclick="App.bankPage--;App.render();window.scrollTo(0,0)">← Trước</button><span class="pill">Trang ' + this.bankPage + " / " + totalPages + '</span><button class="btn btn-secondary btn-sm"' + (this.bankPage >= totalPages ? " disabled" : "") + ' onclick="App.bankPage++;App.render();window.scrollTo(0,0)">Sau →</button></div>' : "");
+  },
+  renderBankDebounced: function() {
+    clearTimeout(this._deb);
+    this._deb = setTimeout(function() {
+      var ae = document.activeElement, pos = ae ? ae.selectionStart : null;
+      App.render();
+      var inp = document.querySelector('#view input[placeholder^="Từ khóa"]');
+      if (inp) { inp.focus(); if (pos != null) inp.setSelectionRange(pos, pos); }
+    }, 220);
+  },
+  clearBankFilter: function() { this.bankFilter = { kw: "", topicId: "", lessonId: "", sectionId: "", type: "", studied: "", status: "", source: "" }; this.bankPage = 1; this.render(); },
+  practiceFilteredBank: function() {
+    var list = this.filteredBank();
+    if (!list.length) return toast("Không có câu hỏi để luyện.", "warn");
+    this.startPracticeSession({ title: "Luyện theo bộ lọc (" + list.length + " câu)", mode: "filter", list: list, shuffleQ: false, shuffleOpt: false });
+  },
+
+  startPracticeSession: function(cfg) {
+    var ordered = cfg.shuffleQ ? shuffle(cfg.list) : cfg.list.slice();
+    var items = ordered.map(function(q) {
+      var order = null;
+      if ((q.type === "single" || q.type === "multi") && q.opts) {
+        order = q.opts.map(function(_, i) { return i; });
+        if (cfg.shuffleOpt) order = shuffle(order);
+      }
+      return { qId: q.id, optOrder: order };
+    });
+    this.practice = { title: cfg.title, mode: cfg.mode, subjectId: getActiveSubject().id, items: items, idx: 0, answers: {}, checked: {}, startedAt: Date.now(), finished: false };
+    logRecent("[" + getActiveSubject().shortName + "] Luyện: " + cfg.title);
+    saveState(); this.go("practice");
+  },
+  renderPractice: function() {
+    var sub = getActiveSubject();
+    if (!this.practice) {
+      var topics = sub.topics;
+      var lessons = topics.reduce(function(a, t) { return a.concat(t.lessons); }, []);
+      var secs = lessons.reduce(function(a, l) { return a.concat((l.sections || []).map(function(s) { return { id: s.id, label: l.code + " — " + s.title }; })); }, []);
+      return '<div class="page-head"><div><div class="page-title">Luyện tập — ' + esc(sub.name) + '</div><div class="page-desc">Chọn 1 trong 4 chế độ luyện tập.</div></div></div>' +
+        '<div class="grid grid-2">' +
+        '<div class="card"><div class="card-title">A. Theo từng mục</div><div class="field"><select class="input" id="prSec">' + secs.map(function(s) { return '<option value="' + esc(s.id) + '">' + esc(s.label) + "</option>"; }).join("") + '</select></div><button class="btn btn-primary"' + (!secs.length ? " disabled" : "") + ' onclick="App.launchPractice(\'section\')">Bắt đầu</button></div>' +
+        '<div class="card"><div class="card-title">B. Theo chủ đề</div><div class="field"><select class="input" id="prTopic">' + topics.map(function(t) { return '<option value="' + esc(t.id) + '">' + esc(t.code) + ": " + esc(t.title) + "</option>"; }).join("") + '</select></div><div class="grid grid-2"><div class="field"><label>Số câu (0=tất cả)</label><input class="input" id="prTopicN" type="number" min="0" value="20"></div><div class="field" style="justify-content:end"><label><input type="checkbox" id="prTopicSh" checked> Trộn câu &amp; đáp án</label></div></div><button class="btn btn-primary"' + (!topics.length ? " disabled" : "") + ' onclick="App.launchPractice(\'topic\')">Bắt đầu</button></div>' +
+        '<div class="card"><div class="card-title">C. Theo bài học</div><div class="field"><select class="input" id="prLesson">' + lessons.map(function(l) { return '<option value="' + esc(l.id) + '">' + esc(l.code) + ": " + esc(l.title) + "</option>"; }).join("") + '</select></div><div class="field"><label><input type="checkbox" id="prLessonSh"> Trộn thứ tự</label></div><button class="btn btn-primary"' + (!lessons.length ? " disabled" : "") + ' onclick="App.launchPractice(\'lesson\')">Bắt đầu</button></div>' +
+        '<div class="card"><div class="card-title">D. Toàn bộ môn</div><div class="grid grid-2"><div class="field"><label>Số câu (0=tất cả)</label><input class="input" id="prAllN" type="number" min="0" value="30"></div><div class="field" style="justify-content:end"><label><input type="checkbox" id="prAllSh" checked> Trộn câu &amp; đáp án</label></div></div><button class="btn btn-primary"' + (!questionsOfSubject(sub.id).length ? " disabled" : "") + ' onclick="App.launchPractice(\'all\')">Bắt đầu</button></div></div>';
+    }
+    var p = this.practice;
+    if (p.finished) {
+      var ok = 0, bad = 0, skip = 0;
+      p.items.forEach(function(it) {
+        if (!p.checked[it.qId]) { skip++; return; }
+        var r = evaluateQuestion(getQ(it.qId), p.answers[it.qId]);
+        if (r.gradable) { if (r.correct) ok++; else bad++; }
+      });
+      var pct = (ok + bad) ? Math.round(ok * 100 / (ok + bad)) : 0;
+      return '<div class="card" style="text-align:center;padding:34px 20px"><div style="font-size:46px">' + (pct >= 80 ? "🎉" : pct >= 50 ? "👍" : "💪") + '</div><h2>Hoàn thành luyện tập!</h2><p class="muted mt-2">' + esc(p.title) + "</p>" +
+        '<div class="grid grid-3" style="max-width:500px;margin:20px auto"><div class="stat-card green"><div class="stat-label">Đúng</div><div class="stat-value">' + ok + '</div></div><div class="stat-card red"><div class="stat-label">Sai</div><div class="stat-value">' + bad + '</div></div><div class="stat-card"><div class="stat-label">Bỏ qua</div><div class="stat-value">' + skip + "</div></div></div>" +
+        '<div class="row-actions" style="justify-content:center"><button class="btn btn-primary" onclick="App.practice=null;App.render()">Chế độ khác</button>' + (bad ? '<button class="btn btn-danger" onclick="App.practiceCurrentWrong()">Ôn ' + bad + " câu sai</button>" : "") + "</div></div>";
+    }
+    var item = p.items[p.idx], q = getQ(item.qId), val = p.answers[q.id];
+    var isCh = !!p.checked[q.id], res = isCh ? evaluateQuestion(q, val) : null, pass = getPassage(q.passageId);
+    return '<div class="page-head"><div><div class="page-title">' + esc(p.title) + '</div><div class="page-desc">Câu ' + (p.idx + 1) + " / " + p.items.length + '</div></div><div class="row-actions"><button class="btn btn-secondary btn-sm" onclick="App.finishPractice()">Kết thúc</button><button class="btn btn-ghost btn-sm" onclick="App.practice=null;App.render()">Đổi chế độ</button></div></div>' +
+      '<div class="progress-bar mb-3"><span style="width:' + Math.round((p.idx + 1) * 100 / p.items.length) + '%"></span></div>' +
+      '<div class="q-card"><div class="q-meta"><span class="pill blue">' + esc(q.label || q.id) + '</span><span class="pill">' + esc(TYPE_LABEL[q.type]) + "</span>" + answerSourceBadge(q) + '<button class="btn btn-ghost btn-sm" style="margin-left:auto" onclick="App.openEditModal(\'' + esc(q.id) + '\')">✎ Sửa</button></div>' +
+      (pass ? '<div class="passage-box"><div class="passage-label">Tư liệu</div>' + esc(pass) + "</div>" : "") +
+      '<div class="q-stem">' + esc(q.q) + "</div>" +
+      this.renderQuestionInputs(q, item.optOrder, val, isCh, "practice") +
+      (isCh ? this.renderExplainBlock(q, res) : "") +
+      '<div class="divider"></div><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap">' +
+      '<div class="row-actions"><button class="btn btn-secondary"' + (p.idx === 0 ? " disabled" : "") + ' onclick="App.practice.idx--;App.render()">← Trước</button>' + (isCh ? '<button class="btn btn-secondary" onclick="App.retryPracticeQ(\'' + esc(q.id) + '\')">↻ Làm lại</button>' : "") + "</div>" +
+      '<div class="row-actions">' + (!isCh ? '<button class="btn btn-primary" onclick="App.checkPracticeQ()">✓ Kiểm tra đáp án</button>' : "") + (p.idx < p.items.length - 1 ? '<button class="btn ' + (isCh ? "btn-primary" : "btn-secondary") + '" onclick="App.practice.idx++;App.render()">Câu tiếp →</button>' : '<button class="btn btn-success" onclick="App.finishPractice()">Hoàn tất</button>') + "</div></div></div>";
+  },
+  launchPractice: function(mode) {
+    var sub = getActiveSubject();
+    if (mode === "section") return this.practiceScope("section", $("prSec").value);
+    if (mode === "lesson") {
+      var lid = $("prLesson").value, fl = findLesson(lid);
+      return this.startPracticeSession({ title: fl.lesson.code + ": " + fl.lesson.title, mode: mode, list: State.data.questions.filter(function(q) { return q.lessonId === lid; }), shuffleQ: $("prLessonSh").checked, shuffleOpt: $("prLessonSh").checked });
+    }
+    if (mode === "topic") {
+      var tid = $("prTopic").value, ft = findTopic(tid), tn = parseInt($("prTopicN").value, 10) || 0, tsh = $("prTopicSh").checked;
+      var tl = State.data.questions.filter(function(q) { return q.topicId === tid; });
+      if (tsh) tl = shuffle(tl);
+      if (tn > 0) tl = tl.slice(0, tn);
+      return this.startPracticeSession({ title: ft.topic.code + " (" + tl.length + " câu)", mode: mode, list: tl, shuffleQ: false, shuffleOpt: tsh });
+    }
+    var n = parseInt($("prAllN").value, 10) || 0, sh = $("prAllSh").checked, list = questionsOfSubject(sub.id);
+    if (sh) list = shuffle(list);
+    if (n > 0) list = list.slice(0, n);
+    this.startPracticeSession({ title: "Toàn bộ " + sub.shortName + " (" + list.length + " câu)", mode: "all", list: list, shuffleQ: false, shuffleOpt: sh });
+  },
+  renderQuestionInputs: function(q, optOrder, val, locked, ctx) {
+    var pre = ctx === "exam" ? "App.setExamAns" : "App.setPracticeAns";
+    if (q.type === "single") {
+      var order = optOrder || q.opts.map(function(_, i) { return i; });
+      return '<div class="opt-list">' + order.map(function(oi, di) {
+        var isSel = val === oi;
+        var cls = locked ? (oi === q.ans ? "correct" : (isSel ? "wrong" : "")) : (isSel ? "selected" : "");
+        return '<button class="opt ' + cls + '"' + (locked ? " disabled" : "") + ' onclick="' + pre + '(\'' + esc(q.id) + '\',' + oi + ')"><span class="opt-key">' + LETTERS[di] + "</span><span>" + esc(q.opts[oi]) + "</span></button>";
+      }).join("") + "</div>";
+    }
+    if (q.type === "multi") {
+      var order2 = optOrder || q.opts.map(function(_, i) { return i; }), arr = Array.isArray(val) ? val : [];
+      return '<div class="opt-list">' + order2.map(function(oi, di) {
+        var isSel = arr.indexOf(oi) >= 0;
+        var cls = locked ? ((q.ans || []).indexOf(oi) >= 0 ? "correct" : (isSel ? "wrong" : "")) : (isSel ? "selected" : "");
+        return '<button class="opt ' + cls + '"' + (locked ? " disabled" : "") + ' onclick="' + pre + 'Multi(\'' + esc(q.id) + '\',' + oi + ')"><span class="opt-key">' + (isSel ? "✓" : LETTERS[di]) + "</span><span>" + esc(q.opts[oi]) + "</span></button>";
+      }).join("") + "</div>";
+    }
+    if (q.type === "tf") {
+      var map = val || {};
+      return '<div class="tf-list">' + (q.items || []).map(function(it) {
+        var ch = map[it.k], rc = locked && typeof it.ans === "boolean" ? (ch === it.ans ? "correct" : "wrong") : "";
+        return '<div class="tf-row ' + rc + '"><div class="tf-text"><strong>' + esc(it.k) + ")</strong> " + esc(it.text) +
+          (locked && it.explain ? '<div class="muted mt-2">↳ ' + esc(it.explain) + "</div>" : "") + "</div>" +
+          '<div class="tf-btns">' +
+          '<button class="tf-btn ' + (locked && it.ans === true ? "ok" : locked && ch === true && it.ans === false ? "bad" : !locked && ch === true ? "sel" : "") + '"' + (locked ? " disabled" : "") + ' onclick="' + pre + 'TF(\'' + esc(q.id) + '\',\'' + esc(it.k) + '\',true)">Đúng</button>' +
+          '<button class="tf-btn ' + (locked && it.ans === false ? "ok" : locked && ch === false && it.ans === true ? "bad" : !locked && ch === false ? "sel" : "") + '"' + (locked ? " disabled" : "") + ' onclick="' + pre + 'TF(\'' + esc(q.id) + '\',\'' + esc(it.k) + '\',false)">Sai</button></div></div>';
+      }).join("") + "</div>";
+    }
+    if (q.type === "fill" || q.type === "short") {
+      return '<input class="input"' + (locked ? " disabled" : "") + ' placeholder="Nhập câu trả lời..." value="' + esc(val || "") + '" oninput="' + pre + '(\'' + esc(q.id) + '\',this.value,true)">';
+    }
+    return '<textarea class="input"' + (locked ? " disabled" : "") + ' placeholder="Viết bài tự luận..." oninput="' + pre + '(\'' + esc(q.id) + '\',this.value,true)">' + esc(val || "") + "</textarea>";
+  },
+  renderExplainBlock: function(q, res) {
+    if (!res.gradable) return '<div class="explain-box warn"><strong>Câu chưa có đáp án tự chấm:</strong> ' + esc(q.explain || "Bổ sung bằng nút ✎ Sửa.") + "</div>";
+    if (q.type === "tf") return '<div class="explain-box ' + (res.correct ? "ok" : "bad") + '"><strong>Đúng ' + res.rightItems + "/" + res.totalItems + " ý.</strong></div>";
+    var rt = q.type === "single" ? LETTERS[q.ans] + ". " + q.opts[q.ans] : q.type === "multi" ? (q.ans || []).map(function(i) { return LETTERS[i]; }).join(", ") : q.ans;
+    return '<div class="explain-box ' + (res.correct ? "ok" : "bad") + '"><strong>' + (res.correct ? "✓ Chính xác!" : "✗ Chưa đúng.") + "</strong> Đáp án: <strong>" + esc(rt) + "</strong>" + (q.explain ? '<div class="mt-2">' + esc(q.explain) + "</div>" : "") + "</div>";
+  },
+  setPracticeAns: function(id, v, s) { this.practice.answers[id] = v; if (!s) this.render(); },
+  setPracticeAnsMulti: function(id, i) { var a = Array.isArray(this.practice.answers[id]) ? this.practice.answers[id].slice() : []; var p = a.indexOf(i); if (p >= 0) a.splice(p, 1); else a.push(i); this.practice.answers[id] = a; this.render(); },
+  setPracticeAnsTF: function(id, k, b) { var m = Object.assign({}, this.practice.answers[id] || {}); m[k] = b; this.practice.answers[id] = m; this.render(); },
+  checkPracticeQ: function() {
+    var p = this.practice, q = getQ(p.items[p.idx].qId), val = p.answers[q.id], res = evaluateQuestion(q, val);
+    if (!res.answered) return toast("Chọn hoặc nhập câu trả lời trước nhé!", "warn");
+    p.checked[q.id] = true; recordAnswer(q, val, res); saveState(); this.render();
+  },
+  retryPracticeQ: function(id) { delete this.practice.answers[id]; delete this.practice.checked[id]; this.render(); },
+  finishPractice: function() {
+    var p = this.practice, ok = 0, bad = 0, skip = 0;
+    p.items.forEach(function(it) {
+      if (!p.checked[it.qId]) { skip++; return; }
+      var r = evaluateQuestion(getQ(it.qId), p.answers[it.qId]);
+      if (r.gradable) { if (r.correct) ok++; else bad++; }
+    });
+    var dur = Math.round((Date.now() - p.startedAt) / 1000), pct = (ok + bad) ? Math.round(ok * 100 / (ok + bad)) : 0;
+    if (ok + bad > 0) {
+      State.progress.history.unshift({ id: "P" + Date.now(), ts: Date.now(), subjectId: p.subjectId || getActiveSubject().id, mode: "Luyện tập", title: p.title, total: p.items.length, correct: ok, wrong: bad, unanswered: skip, pct: pct, durationSec: dur });
+      logRecent("[" + getSubjectName(p.subjectId) + "] Luyện xong: " + ok + "/" + (ok + bad) + " (" + pct + "%)");
+      saveState();
+    }
+    p.finished = true; this.render();
+  },
+  practiceCurrentWrong: function() {
+    var p = this.practice;
+    var list = p.items.map(function(it) { return getQ(it.qId); }).filter(function(q) { return p.checked[q.id] && !evaluateQuestion(q, p.answers[q.id]).correct; });
+    this.startPracticeSession({ title: "Ôn lại " + list.length + " câu sai", mode: "mistake", list: list, shuffleQ: false, shuffleOpt: false });
+  },
+
+  renderExam: function() {
+    var sub = getActiveSubject();
+    if (!this.exam) {
+      var lessons = sub.topics.reduce(function(a, t) { return a.concat(t.lessons); }, []);
+      return '<div class="page-head"><div><div class="page-title">Kiểm tra — ' + esc(sub.name) + '</div><div class="page-desc">Có đồng hồ đếm ngược, đánh dấu xem lại và tự động chấm điểm.</div></div></div>' +
+        '<div class="card" style="max-width:640px"><div class="field"><label>Phạm vi</label><select class="input" id="exScope">' +
+        '<option value="all">Toàn bộ ' + esc(sub.shortName) + " (" + questionsOfSubject(sub.id).length + " câu)</option>" +
+        sub.topics.map(function(t) { return '<option value="t:' + esc(t.id) + '">' + esc(t.code) + ": " + esc(t.title) + "</option>"; }).join("") +
+        lessons.map(function(l) { return '<option value="l:' + esc(l.id) + '">' + esc(l.code) + ": " + esc(l.title) + "</option>"; }).join("") + "</select></div>" +
+        '<div class="grid grid-2"><div class="field"><label>Số câu</label><input class="input" id="exCount" type="number" min="1" value="20"></div><div class="field"><label>Phút (0=không giới hạn)</label><input class="input" id="exMins" type="number" min="0" value="30"></div></div>' +
+        '<div class="row-actions mb-3"><label><input type="checkbox" id="exShuffleQ" checked> Trộn câu</label><label><input type="checkbox" id="exShuffleOpt" checked> Trộn phương án</label><label><input type="checkbox" id="exAllMode"> Xem toàn bộ</label></div>' +
+        '<button class="btn btn-primary btn-lg" onclick="App.startExam()">⏱️ Bắt đầu kiểm tra</button>' +
+        (State.examDraft ? '<button class="btn btn-secondary btn-lg" style="margin-left:8px" onclick="App.resumeExamDraft()">Làm tiếp bài dở</button>' : "") + "</div>";
+    }
+    var ex = this.exam;
+    if (ex.submitted) {
+      var r = ex.result;
+      var bars = r.byTopic.map(function(t) {
+        var p = (t.ok + t.bad) ? Math.round(t.ok * 100 / (t.ok + t.bad)) : 0;
+        return '<div class="bar-row"><div class="bar-label">' + esc(t.name) + '</div><div class="bar-track"><div class="bar-fill" style="width:' + p + '%;background:' + (p >= 70 ? "var(--success)" : p >= 50 ? "var(--warning)" : "var(--danger)") + '"></div></div><div class="bar-val">' + t.ok + "/" + t.total + " (" + p + "%)</div></div>";
+      }).join("");
+      var rev = ex.items.map(function(it, i) {
+        var q = getQ(it.qId), res = evaluateQuestion(q, ex.answers[q.id]), p = getPassage(q.passageId);
+        return '<div class="q-card"><div class="q-meta"><span class="pill">Câu ' + (i + 1) + '</span><span class="pill blue">' + esc(q.label || q.id) + "</span>" + (res.gradable ? (res.correct ? '<span class="pill green">✓ Đúng</span>' : (!res.answered ? '<span class="pill">Trống</span>' : '<span class="pill red">✗ Sai</span>')) : '<span class="pill">Chưa chấm</span>') + "</div>" + (p ? '<div class="passage-box">' + esc(p) + "</div>" : "") + '<div class="q-stem">' + esc(q.q) + "</div>" + App.renderQuestionInputs(q, it.optOrder, ex.answers[q.id], true, "exam") + App.renderExplainBlock(q, res) + "</div>";
+      }).join("");
+      return '<div class="page-head"><div><div class="page-title">Kết quả: ' + esc(ex.title) + '</div><div class="page-desc">Thời gian: ' + fmtSec(r.durationSec) + '</div></div><button class="btn btn-primary" onclick="App.exam=null;App.render()">Làm đề mới</button></div>' +
+        '<div class="grid grid-4 mb-3"><div class="stat-card blue"><div class="stat-label">Tỷ lệ đúng</div><div class="stat-value">' + r.pct + '%</div></div><div class="stat-card green"><div class="stat-label">Đúng</div><div class="stat-value">' + r.correct + '</div></div><div class="stat-card red"><div class="stat-label">Sai</div><div class="stat-value">' + r.wrong + '</div></div><div class="stat-card"><div class="stat-label">Trống</div><div class="stat-value">' + r.unanswered + "</div></div></div>" +
+        '<div class="card mb-3"><div class="card-title">Theo bài học</div>' + bars + "</div>" + rev;
+    }
+    var bodyCards = ex.viewMode === "all" ? ex.items.map(function(it, i) { return App.renderExamCard(it, i); }).join("") : this.renderExamCard(ex.items[ex.idx], ex.idx);
+    var navDots = ex.items.map(function(it, i) {
+      var q = getQ(it.qId), a = ex.answers[q.id];
+      var has = q.type === "tf" ? (a && Object.keys(a).length > 0) : q.type === "multi" ? (Array.isArray(a) && a.length > 0) : (a !== undefined && a !== "");
+      return '<button class="q-dot ' + (has ? "answered" : "") + " " + (ex.viewMode === "single" && i === ex.idx ? "current" : "") + " " + (ex.flags[q.id] ? "flagged" : "") + '" onclick="App.jumpExam(' + i + ')">' + (i + 1) + "</button>";
+    }).join("");
+    return '<div class="page-head"><div><div class="page-title">' + esc(ex.title) + '</div></div><button class="btn btn-secondary btn-sm" onclick="App.exam.viewMode=App.exam.viewMode===\'single\'?\'all\':\'single\';App.render()">' + (ex.viewMode === "single" ? "Xem hết" : "Từng câu") + " </button></div>" +
+      '<div class="exam-shell"><div>' + bodyCards + (ex.viewMode === "single" ? '<div class="row-actions mt-3" style="justify-content:space-between"><button class="btn btn-secondary"' + (ex.idx === 0 ? " disabled" : "") + ' onclick="App.exam.idx--;App.render()">← Trước</button><button class="btn btn-primary"' + (ex.idx >= ex.items.length - 1 ? " disabled" : "") + ' onclick="App.exam.idx++;App.render()">Tiếp →</button></div>' : "") + "</div>" +
+      '<div class="exam-side card">' + (ex.endAt ? '<div class="timer-box" id="examTimer">' + fmtSec(Math.ceil((ex.endAt - Date.now()) / 1000)) + "</div>" : '<div class="timer-box">∞</div>') +
+      '<div class="q-grid">' + navDots + '</div><button class="btn btn-primary" style="width:100%" onclick="App.submitExam()">Nộp bài</button><button class="btn btn-ghost btn-sm mt-2" style="width:100%" onclick="App.cancelExam()">Hủy bài</button></div></div>';
+  },
+  renderExamCard: function(it, i) {
+    var q = getQ(it.qId), p = getPassage(q.passageId), fl = !!this.exam.flags[q.id];
+    return '<div class="q-card" id="exq-' + i + '"><div class="q-meta"><span class="pill blue">Câu ' + (i + 1) + " / " + this.exam.items.length + '</span><span class="pill">' + esc(TYPE_LABEL[q.type]) + '</span><button class="btn btn-sm" style="margin-left:auto;' + (fl ? "color:var(--warning)" : "") + '" onclick="App.exam.flags[\'' + esc(q.id) + '\']=!App.exam.flags[\'' + esc(q.id) + '\'];App.saveExamDraft();App.render()">' + (fl ? "⚑ Đã đánh dấu" : "⚐ Đánh dấu") + " </button></div>" +
+      (p ? '<div class="passage-box"><div class="passage-label">Tư liệu</div>' + esc(p) + "</div>" : "") + '<div class="q-stem">' + esc(q.q) + "</div>" + this.renderQuestionInputs(q, it.optOrder, this.exam.answers[q.id], false, "exam") + "</div>";
+  },
+  startExam: function() {
+    var scope = $("exScope").value, sub = getActiveSubject(), pool = questionsOfSubject(sub.id), title = "Kiểm tra " + sub.shortName;
+    if (scope.indexOf("t:") === 0) { var tid = scope.slice(2); pool = pool.filter(function(q) { return q.topicId === tid; }); }
+    if (scope.indexOf("l:") === 0) { var lid = scope.slice(2); pool = pool.filter(function(q) { return q.lessonId === lid; }); }
+    if (!pool.length) return toast("Chưa có câu hỏi.", "warn");
+    var req = Math.max(1, parseInt($("exCount").value, 10) || pool.length), count = Math.min(req, pool.length);
+    var shQ = $("exShuffleQ").checked, shO = $("exShuffleOpt").checked, mins = Math.max(0, parseInt($("exMins").value, 10) || 0);
+    var items = (shQ ? shuffle(pool) : pool).slice(0, count).map(function(q) {
+      var order = null;
+      if ((q.type === "single" || q.type === "multi") && q.opts) { order = q.opts.map(function(_, i) { return i; }); if (shO) order = shuffle(order); }
+      return { qId: q.id, optOrder: order };
+    });
+    this.stopExamTimer();
+    this.exam = { title: title + " (" + count + " câu)", subjectId: sub.id, items: items, idx: 0, viewMode: $("exAllMode").checked ? "all" : "single", answers: {}, flags: {}, startedAt: Date.now(), endAt: mins > 0 ? Date.now() + mins * 60000 : null, submitted: false, result: null };
+    this.saveExamDraft(); this.startExamTimer(); this.render();
+  },
+  resumeExamDraft: function() { if (!State.examDraft) return; this.exam = State.examDraft; this.startExamTimer(); this.render(); },
+  saveExamDraft: function() { if (this.exam && !this.exam.submitted) { State.examDraft = this.exam; saveState(); } },
+  startExamTimer: function() {
+    this.stopExamTimer();
+    if (!this.exam || !this.exam.endAt) return;
+    this._timer = setInterval(function() {
+      if (!App.exam || App.exam.submitted) return App.stopExamTimer();
+      var left = Math.ceil((App.exam.endAt - Date.now()) / 1000), b = $("examTimer");
+      if (b) { b.textContent = fmtSec(left); b.classList.toggle("low", left <= 60); }
+      if (left <= 0) { toast("Hết giờ! Tự động nộp bài.", "warn"); App.submitExam(true); }
+    }, 500);
+  },
+  stopExamTimer: function() { if (this._timer) { clearInterval(this._timer); this._timer = null; } },
+  jumpExam: function(i) { if (this.exam.viewMode === "single") { this.exam.idx = i; this.render(); } else { var el = document.getElementById("exq-" + i); if (el) el.scrollIntoView({ behavior: "smooth" }); } },
+  setExamAns: function(id, v, s) { this.exam.answers[id] = v; this.saveExamDraft(); if (!s) this.render(); },
+  setExamAnsMulti: function(id, i) { var a = Array.isArray(this.exam.answers[id]) ? this.exam.answers[id].slice() : []; var p = a.indexOf(i); if (p >= 0) a.splice(p, 1); else a.push(i); this.exam.answers[id] = a; this.saveExamDraft(); this.render(); },
+  setExamAnsTF: function(id, k, b) { var m = Object.assign({}, this.exam.answers[id] || {}); m[k] = b; this.exam.answers[id] = m; this.saveExamDraft(); this.render(); },
+  submitExam: function(force) {
+    if (!force && !confirm("Nộp bài kiểm tra ngay?")) return;
+    this.stopExamTimer();
+    var ex = this.exam, correct = 0, wrong = 0, unanswered = 0, gc = 0, tm = {};
+    ex.items.forEach(function(it) {
+      var q = getQ(it.qId), l = findLesson(q.lessonId), nm = l ? l.lesson.code + ": " + l.lesson.title : "Khác";
+      if (!tm[nm]) tm[nm] = { name: nm, ok: 0, bad: 0, total: 0 };
+      tm[nm].total++;
+      var res = evaluateQuestion(q, ex.answers[q.id]);
+      if (res.gradable) {
+        gc++;
+        if (!res.answered) unanswered++;
+        else if (res.correct) { correct++; tm[nm].ok++; recordAnswer(q, ex.answers[q.id], res); }
+        else { wrong++; tm[nm].bad++; recordAnswer(q, ex.answers[q.id], res); }
+      }
+    });
+    var dur = Math.round((Date.now() - ex.startedAt) / 1000), pct = gc ? Math.round(correct * 100 / gc) : 0;
+    ex.submitted = true;
+    ex.result = { correct: correct, wrong: wrong, unanswered: unanswered, gradableCount: gc, pct: pct, durationSec: dur, byTopic: Object.keys(tm).map(function(k) { return tm[k]; }) };
+    State.examDraft = null;
+    State.progress.history.unshift({ id: "E" + Date.now(), ts: Date.now(), subjectId: ex.subjectId || getActiveSubject().id, mode: "Kiểm tra", title: ex.title, total: ex.items.length, correct: correct, wrong: wrong, unanswered: unanswered, pct: pct, durationSec: dur });
+    logRecent("[" + getSubjectName(ex.subjectId) + "] Nộp bài: " + correct + "/" + gc + " (" + pct + "%)");
+    saveState(); this.render(); window.scrollTo(0, 0);
+  },
+  cancelExam: function() { if (!confirm("Hủy bài kiểm tra?")) return; this.stopExamTimer(); this.exam = null; State.examDraft = null; saveState(); this.render(); },
+
+  renderMistakes: function() {
+    var sub = getActiveSubject();
+    var allSub = Object.keys(State.progress.mistakes).map(function(id) { return { q: getQ(id), m: State.progress.mistakes[id] }; }).filter(function(x) { return x.q && x.q.subjectId === sub.id; });
+    var entries = allSub.filter(function(x) { return App.mistakeFilter === "all" ? true : (App.mistakeFilter === "mastered" ? x.m.mastered : !x.m.mastered); }).sort(function(a, b) { return b.m.lastWrongAt - a.m.lastWrongAt; });
+    var unm = allSub.filter(function(x) { return !x.m.mastered; }).length;
+    var html = entries.map(function(x) {
+      var q = x.q, m = x.m, l = findLesson(q.lessonId);
+      return '<div class="q-card"><div class="q-meta"><span class="pill">' + esc(q.label || q.id) + '</span><span class="pill blue">' + esc(l ? l.lesson.code : "") + '</span><span class="pill red">Sai ' + m.wrongCount + " lần</span>" + (m.mastered ? '<span class="pill green">✓ Đã đúng lại</span>' : '<span class="pill amber">Cần ôn</span>') + '</div><div class="q-stem">' + esc(q.q) + '</div><div class="row-actions"><button class="btn btn-primary btn-sm" onclick="App.startPracticeSession({title:\'Ôn 1 câu sai\',mode:\'mistake\',list:[getQ(\'' + esc(q.id) + '\')],shuffleQ:false,shuffleOpt:false})">Luyện lại</button><button class="btn btn-secondary btn-sm" onclick="App.openEditModal(\'' + esc(q.id) + '\')">Xem / Sửa</button></div></div>';
+    }).join("");
+    return '<div class="page-head"><div><div class="page-title">Câu hỏi sai — ' + esc(sub.name) + '</div></div><button class="btn btn-primary"' + (unm === 0 ? " disabled" : "") + ' onclick="App.practiceAllMistakes()">🎯 Ôn ' + unm + " câu sai</button></div>" +
+      '<div class="tabs"><button class="tab ' + (this.mistakeFilter === "unmastered" ? "active" : "") + '" onclick="App.mistakeFilter=\'unmastered\';App.render()">Cần ôn (' + unm + ')</button><button class="tab ' + (this.mistakeFilter === "mastered" ? "active" : "") + '" onclick="App.mistakeFilter=\'mastered\';App.render()">Đã đúng lại</button><button class="tab ' + (this.mistakeFilter === "all" ? "active" : "") + '" onclick="App.mistakeFilter=\'all\';App.render()">Tất cả (' + allSub.length + ")</button></div>" +
+      (html || '<div class="card empty">Không có câu sai nào trong mục này!</div>');
+  },
+  practiceAllMistakes: function() {
+    var sub = getActiveSubject();
+    var list = Object.keys(State.progress.mistakes).filter(function(id) { var q = getQ(id); return !State.progress.mistakes[id].mastered && q && q.subjectId === sub.id; }).map(getQ);
+    if (!list.length) return toast("Không còn câu sai!", "ok");
+    this.startPracticeSession({ title: "Ôn câu sai " + sub.shortName, mode: "mistake", list: list, shuffleQ: true, shuffleOpt: false });
+  },
+
+  renderStats: function() {
+    var sub = getActiveSubject(), sf = this.statFilter, pool = questionsOfSubject(sub.id);
+    if (sf.topicId) pool = pool.filter(function(q) { return q.topicId === sf.topicId; });
+    if (sf.lessonId) pool = pool.filter(function(q) { return q.lessonId === sf.lessonId; });
+    var done = pool.filter(function(q) { return !!State.progress.answered[q.id]; });
+    var ok = done.filter(function(q) { return State.progress.answered[q.id].correct; });
+    var bad = done.filter(function(q) { return !State.progress.answered[q.id].correct; });
+    var acc = done.length ? Math.round(ok.length * 100 / done.length) : 0;
+    var rows = sub.topics.reduce(function(a, t) {
+      return a.concat(t.lessons.map(function(l) {
+        var lqs = State.data.questions.filter(function(q) { return q.lessonId === l.id; });
+        var ld = lqs.filter(function(q) { return !!State.progress.answered[q.id]; });
+        var lo = ld.filter(function(q) { return State.progress.answered[q.id].correct; });
+        return { label: l.code + ": " + l.title, done: ld.length, total: lqs.length, pct: lqs.length ? Math.round(ld.length * 100 / lqs.length) : 0, acc: ld.length ? Math.round(lo.length * 100 / ld.length) : 0 };
+      }));
+    }, []);
+    var bars = rows.map(function(r) {
+      return '<div class="bar-row"><div class="bar-label">' + esc(r.label) + '</div><div class="bar-track"><div class="bar-fill" style="width:' + r.pct + '%"></div></div><div class="bar-val">' + r.done + "/" + r.total + " (" + r.acc + "%)</div></div>";
+    }).join("");
+    var hist = State.progress.history.filter(function(h) { return !h.subjectId || h.subjectId === sub.id; }).slice(0, 30).map(function(h) {
+      return "<tr><td>" + fmtTime(h.ts) + '</td><td><span class="pill blue">' + esc(h.mode) + "</span></td><td>" + esc(h.title) + "</td><td>" + h.correct + "/" + h.wrong + "/" + h.unanswered + "</td><td><strong>" + h.pct + "%</strong></td><td>" + fmtSec(h.durationSec || 0) + "</td></tr>";
+    }).join("");
+    return '<div class="page-head"><div><div class="page-title">Thống kê — ' + esc(sub.name) + '</div></div></div>' +
+      '<div class="grid grid-4 mb-3"><div class="stat-card blue"><div class="stat-label">Đã làm</div><div class="stat-value">' + done.length + '</div></div><div class="stat-card green"><div class="stat-label">Đúng</div><div class="stat-value">' + ok.length + '</div></div><div class="stat-card red"><div class="stat-label">Sai</div><div class="stat-value">' + bad.length + '</div></div><div class="stat-card amber"><div class="stat-label">Tỷ lệ</div><div class="stat-value">' + acc + "%</div></div></div>" +
+      '<div class="card"><div class="card-title">Tiến độ từng bài</div>' + (bars || '<div class="muted">Chưa có dữ liệu.</div>') + "</div>" +
+      '<div class="card mt-4"><div class="card-title">Lịch sử làm bài</div>' + (hist ? '<div class="table-wrap"><table><thead><tr><th>Thời gian</th><th>Chế độ</th><th>Nội dung</th><th>Đúng/Sai/Trống</th><th>Tỷ lệ</th><th>TG</th></tr></thead><tbody>' + hist + "</tbody></table></div>" : '<div class="muted">Chưa có phiên nào.</div>') + "</div>";
+  },
+
+  renderManage: function() {
+    var t = this.manageTab, sub = getActiveSubject(), body = "";
+    if (t === "pack") {
+      body = '<div class="card"><div class="card-title">⭐ Dán gói dữ liệu bài học / môn học mới</div>' +
+        '<p class="muted mb-3">Tự động thêm bài học mới hoặc môn học mới, giữ nguyên toàn bộ câu hỏi và tiến độ cũ.</p>' +
+        '<div class="field"><textarea class="input" id="packInput" style="min-height:170px;font-family:monospace;font-size:13px" placeholder="Dán gói dữ liệu vào đây..."></textarea></div>' +
+        '<div class="row-actions"><button class="btn btn-primary btn-lg" onclick="App.previewPackInput()">🔍 Phân tích &amp; Xem trước</button><button class="btn btn-secondary" onclick="$(\'packInput\').value=\'\'">Xóa ô nhập</button></div></div>';
+    } else if (t === "text") {
+      body = '<div class="card"><div class="card-title">Dán câu hỏi từ Word / văn bản vào môn ' + esc(sub.shortName) + "</div>" +
+        '<div class="grid grid-3"><div class="field"><label>Chủ đề</label><select class="input" id="impTopic">' + sub.topics.map(function(tp) { return '<option value="' + esc(tp.id) + '">' + esc(tp.code) + ": " + esc(tp.title) + "</option>"; }).join("") + '</select></div><div class="field"><label>Mã bài</label><input class="input" id="impLessonCode" value="Bài mới"></div><div class="field"><label>Tên bài</label><input class="input" id="impLessonTitle" placeholder="Nhập tên bài..."></div></div>' +
+        '<div class="field"><textarea class="input" id="rawTextInput" style="min-height:170px" placeholder="Câu 1: ...&#10;A. ...&#10;B. ...&#10;C. ...&#10;D. ..."></textarea></div>' +
+        '<button class="btn btn-primary" onclick="App.previewRawText()">🔍 Phân tích &amp; Xem trước</button></div>';
+    } else if (t === "file") {
+      body = '<div class="card"><div class="card-title">Nhập tệp TXT / CSV / JSON</div><div class="drop-zone"><p class="mb-3">Hỗ trợ tệp <strong>.txt</strong>, <strong>.csv</strong>, <strong>.json</strong>. Với Word/PDF hãy mở rồi Copy-Paste sang tab Dán văn bản.</p><input type="file" accept=".txt,.csv,.json" onchange="App.handleFileImport(this.files[0])"></div></div>';
+    } else if (t === "manual") {
+      var lessons = sub.topics.reduce(function(a, tp) { return a.concat(tp.lessons); }, []);
+      body = '<div class="card"><div class="card-title">Thêm câu hỏi thủ công — ' + esc(sub.shortName) + "</div>" +
+        '<div class="grid grid-3"><div class="field"><label>Bài học</label><select class="input" id="mqLesson">' + lessons.map(function(l) { return '<option value="' + esc(l.id) + '">' + esc(l.code) + ": " + esc(l.title) + "</option>"; }).join("") + '</select></div><div class="field"><label>Dạng câu</label><select class="input" id="mqType" onchange="App.toggleManualFields(this.value)">' + Object.keys(TYPE_LABEL).map(function(k) { return '<option value="' + k + '">' + TYPE_LABEL[k] + "</option>"; }).join("") + '</select></div><div class="field"><label>Nhãn</label><input class="input" id="mqLabel" placeholder="Câu 1"></div></div>' +
+        '<div class="field"><label>Nội dung câu hỏi</label><textarea class="input" id="mqQ" style="min-height:80px"></textarea></div>' +
+        '<div id="mqOptsWrap"><div class="grid grid-2"><div class="field"><label>A.</label><input class="input" id="mqA"></div><div class="field"><label>B.</label><input class="input" id="mqB"></div><div class="field"><label>C.</label><input class="input" id="mqC"></div><div class="field"><label>D.</label><input class="input" id="mqD"></div></div><div class="field"><label>Đáp án (0=A, 1=B, 2=C, 3=D)</label><input class="input" id="mqAnsIdx" value="0"></div></div>' +
+        '<div id="mqTextAnsWrap" style="display:none" class="field"><label>Đáp án chuẩn</label><input class="input" id="mqAnsText"></div>' +
+        '<div class="field"><label>Giải thích</label><textarea class="input" id="mqExp" style="min-height:60px"></textarea></div>' +
+        '<button class="btn btn-primary"' + (!lessons.length ? " disabled" : "") + ' onclick="App.addManualQuestion()">＋ Thêm câu hỏi</button></div>';
+    } else if (t === "backup") {
+      body = '<div class="grid grid-2"><div class="card"><div class="card-title">💾 Sao lưu tất cả các môn</div><p class="muted mb-3">Tải về 1 tệp dự phòng chứa toàn bộ môn học, câu hỏi và tiến độ.</p><button class="btn btn-primary" onclick="App.exportBackup()">⬇ Tải tệp sao lưu</button></div>' +
+        '<div class="card"><div class="card-title">♻ Khôi phục từ tệp sao lưu</div><p class="muted mb-3">Chọn tệp sao lưu trước đó để khôi phục đủ KTPL 12 (tự giữ thêm Lịch sử 12).</p><input type="file" accept=".json" onchange="App.restoreBackup(this.files[0])"></div></div>' +
+        '<div class="card mt-4" style="border-color:var(--danger)"><div class="card-title" style="color:var(--danger)">⚠ Xóa dữ liệu</div><div class="row-actions"><button class="btn btn-danger" onclick="App.resetProgressOnly()">Xóa tiến độ</button><button class="btn btn-danger" onclick="App.resetAll()">Khôi phục mặc định</button></div></div>';
+    }
+    return '<div class="page-head"><div><div class="page-title">QUẢN LÝ DỮ LIỆU &amp; ĐA MÔN HỌC</div></div><button class="btn btn-secondary btn-sm" onclick="App.openNewSubjectModal()">＋ Thêm môn mới</button></div>' +
+      '<div class="tabs">' +
+      '<button class="tab ' + (t === "pack" ? "active" : "") + '" onclick="App.manageTab=\'pack\';App.render()">⭐ Dán gói dữ liệu</button>' +
+      '<button class="tab ' + (t === "text" ? "active" : "") + '" onclick="App.manageTab=\'text\';App.render()">Dán Word / văn bản</button>' +
+      '<button class="tab ' + (t === "file" ? "active" : "") + '" onclick="App.manageTab=\'file\';App.render()">Nhập tệp</button>' +
+      '<button class="tab ' + (t === "manual" ? "active" : "") + '" onclick="App.manageTab=\'manual\';App.render()">Thêm thủ công</button>' +
+      '<button class="tab ' + (t === "backup" ? "active" : "") + '" onclick="App.manageTab=\'backup\';App.render()">Sao lưu &amp; Khôi phục</button></div>' + body;
+  },
+  toggleManualFields: function(type) {
+    $("mqOptsWrap").style.display = (type === "single" || type === "multi") ? "block" : "none";
+    $("mqTextAnsWrap").style.display = (type === "fill" || type === "short") ? "block" : "none";
+  },
+  addManualQuestion: function() {
+    var lid = $("mqLesson").value, f = findLesson(lid), type = $("mqType").value, qt = $("mqQ").value.trim();
+    if (!qt) return toast("Chưa nhập nội dung câu hỏi!", "warn");
+    var obj = { id: lid.toUpperCase() + "-M-" + Date.now().toString(36).toUpperCase(), label: $("mqLabel").value.trim() || "Tự thêm", subjectId: f.subject.id, topicId: f.topic.id, lessonId: lid, sectionId: (f.lesson.sections[0] || {}).id || "", type: type, q: qt, explain: $("mqExp").value.trim(), answerSource: "user" };
+    if (type === "single" || type === "multi") {
+      obj.opts = [$("mqA").value, $("mqB").value, $("mqC").value, $("mqD").value].map(function(x) { return x.trim(); }).filter(Boolean);
+      var r = $("mqAnsIdx").value.trim();
+      obj.ans = type === "single" ? (parseInt(r, 10) || 0) : r.split(",").map(function(x) { return parseInt(x.trim(), 10); }).filter(function(n) { return !isNaN(n); });
+    } else if (type === "fill" || type === "short") obj.ans = $("mqAnsText").value.trim();
+    else if (type === "tf") obj.items = [{ k: "a", text: "Ý a)", ans: true }, { k: "b", text: "Ý b)", ans: false }, { k: "c", text: "Ý c)", ans: true }, { k: "d", text: "Ý d)", ans: false }];
+    State.data.questions.push(obj); saveState(); toast("Đã thêm câu hỏi!", "ok"); this.go("bank");
+  },
+  previewPackInput: function() {
+    var fence = String.fromCharCode(96) + String.fromCharCode(96) + String.fromCharCode(96);
+    var raw = ($("packInput").value || "").trim();
+    if (raw.indexOf(fence) === 0) {
+      var nl = raw.indexOf("\n");
+      raw = nl >= 0 ? raw.slice(nl + 1) : raw.slice(3);
+    }
+    if (raw.slice(-3) === fence) raw = raw.slice(0, -3);
+    raw = raw.trim();
+    if (!raw) return toast("Bạn chưa dán dữ liệu!", "warn");
+    try { this.openImportPreview(JSON.parse(raw)); }
+    catch (err) { toast("Không đọc được gói dữ liệu. Kiểm tra bạn đã sao chép đủ từ { đến } chưa.", "bad"); }
+  },
+  previewRawText: function() {
+    var raw = ($("rawTextInput").value || "").trim();
+    if (!raw) return toast("Chưa dán văn bản!", "warn");
+    var tid = $("impTopic").value;
+    if (!tid) return toast("Hãy bấm '＋ Thêm chủ đề' trước ở mục Kiến thức & Chương!", "warn");
+    var p = this.parsePlainTextQuestions(raw, tid, $("impLessonCode").value.trim() || "Bài mới", $("impLessonTitle").value.trim() || "Bài vừa nhập");
+    if (!p.questions.length) return toast("Chưa nhận diện được định dạng 'Câu 1: ... A. ... B. ...'", "warn");
+    this.openImportPreview(p);
+  },
+  parsePlainTextQuestions: function(text, topicId, code, title) {
+    var sub = getActiveSubject(), lid = "b-" + Date.now().toString(36), sid = lid + "-s1", qs = [];
+    var parts = text.replace(/\r/g, "").split(/\n(?=\s*Câu\s+\d+\s*[:.])/i);
+    parts.forEach(function(b, idx) {
+      b = b.trim();
+      var m = b.match(/^Câu\s+(\d+)\s*[:.]\s*([\s\S]+)/i);
+      if (!m) return;
+      var sp = m[2].trim().split(/(?:^|\n|\s{2,})([A-D])\.\s+/);
+      if (sp.length >= 5) {
+        var opts = [];
+        for (var i = 1; i < sp.length - 1; i += 2) opts.push(sp[i + 1].trim());
+        qs.push({ id: lid.toUpperCase() + "-C" + (idx + 1), label: "Câu " + m[1], subjectId: sub.id, topicId: topicId, lessonId: lid, sectionId: sid, type: "single", q: sp[0].trim(), opts: opts.slice(0, 4), ans: null, answerSource: "none", explain: "" });
+      }
+    });
+    return { topicId: topicId, lessons: [{ id: lid, code: code, title: title, sections: [{ id: sid, title: "Câu hỏi vừa nhập (" + qs.length + " câu)" }] }], passages: {}, questions: qs };
+  },
+  handleFileImport: function(file) {
+    if (!file) return;
+    var r = new FileReader();
+    r.onload = function() {
+      try {
+        var t = String(r.result || ""), n = file.name.toLowerCase();
+        if (n.indexOf(".json") >= 0) App.openImportPreview(JSON.parse(t));
+        else {
+          var sub = getActiveSubject();
+          var tid = sub.topics[0] ? sub.topics[0].id : "";
+          App.openImportPreview(App.parsePlainTextQuestions(t, tid, "TXT", file.name));
+        }
+      } catch (err) { toast("Lỗi đọc tệp: " + err.message, "bad"); }
+    };
+    r.readAsText(file, "UTF-8");
+  },
+  openImportPreview: function(pack) {
+    if (!pack || !Array.isArray(pack.questions)) return toast("Gói dữ liệu thiếu danh sách câu hỏi.", "bad");
+    var exIds = {}, exNorm = {};
+    State.data.questions.forEach(function(q) { exIds[q.id] = true; exNorm[normText(q.q)] = true; });
+    var dup = pack.questions.filter(function(q) { return exIds[q.id] || exNorm[normText(q.q)]; }).length;
+    this.pendingImport = pack;
+    this.openModal(
+      '<div class="modal-head"><h3>Xem trước dữ liệu nhập</h3><button class="btn btn-ghost btn-sm" onclick="App.closeModal()">✕</button></div>' +
+      '<div class="row-actions mb-3"><span class="pill blue">' + pack.questions.length + " câu hỏi</span>" + (dup ? '<span class="pill amber">⚠ Trùng: ' + dup + "</span>" : '<span class="pill green">✓ Không trùng</span>') + "</div>" +
+      (dup ? '<div class="field"><label>Xử lý câu trùng</label><select class="input" id="dupPolicy"><option value="skip">Bỏ qua câu trùng</option><option value="keep">Vẫn thêm</option></select></div>' : "") +
+      '<div class="card" style="padding:0;max-height:200px;overflow-y:auto;margin-bottom:14px">' + pack.questions.slice(0, 5).map(function(q) { return '<div style="padding:8px 10px;border-bottom:1px solid var(--border);font-size:13px"><strong>' + esc(q.label || q.id) + ":</strong> " + esc(q.q.slice(0, 100)) + "</div>"; }).join("") + "</div>" +
+      '<div class="row-actions" style="justify-content:flex-end"><button class="btn btn-secondary" onclick="App.closeModal()">Hủy</button><button class="btn btn-primary" onclick="App.confirmImport()">✓ Xác nhận thêm</button></div>'
+    );
+  },
+  confirmImport: function() {
+    var pack = this.pendingImport; if (!pack) return;
+    var dpEl = $("dupPolicy"), dupPolicy = dpEl ? dpEl.value : "skip";
+    var targetSub = getActiveSubject();
+    (pack.subjects || []).forEach(function(ns) {
+      var ex = State.data.subjects.filter(function(s) { return s.id === ns.id; })[0];
+      if (!ex) { ex = JSON.parse(JSON.stringify(ns)); ex.topics = ex.topics || []; State.data.subjects.push(ex); }
+      targetSub = ex;
+    });
+    if (pack.subjectId) {
+      var fsub = State.data.subjects.filter(function(s) { return s.id === pack.subjectId; })[0];
+      if (fsub) targetSub = fsub;
+    }
+    (pack.topics || []).forEach(function(nt) {
+      if (!targetSub.topics.some(function(t) { return t.id === nt.id; })) {
+        var c = JSON.parse(JSON.stringify(nt)); c.lessons = c.lessons || []; targetSub.topics.push(c);
+      }
+    });
+    var fbTopic = pack.topicId || (targetSub.topics[0] && targetSub.topics[0].id);
+    (pack.lessons || []).forEach(function(nl) {
+      var f = findTopic(nl.topicId || fbTopic);
+      var ft = f ? f.topic : targetSub.topics[0];
+      if (ft && !ft.lessons.some(function(l) { return l.id === nl.id; })) ft.lessons.push(nl);
+    });
+    Object.keys(pack.passages || {}).forEach(function(k) { State.data.passages[k] = pack.passages[k]; });
+    var exIds = {}, exNorm = {};
+    State.data.questions.forEach(function(q) { exIds[q.id] = true; exNorm[normText(q.q)] = true; });
+    var added = 0;
+    pack.questions.forEach(function(q) {
+      if ((exIds[q.id] || exNorm[normText(q.q)]) && dupPolicy === "skip") return;
+      var c = JSON.parse(JSON.stringify(q));
+      if (exIds[c.id]) c.id += "-N" + (added + 1);
+      if (!c.subjectId) c.subjectId = targetSub.id;
+      State.data.questions.push(c);
+      exIds[c.id] = true; exNorm[normText(c.q)] = true;
+      added++;
+    });
+    State.settings.activeSubject = targetSub.id;
+    logRecent("[" + targetSub.shortName + "] Nhập thêm " + added + " câu");
+    saveState(); this.pendingImport = null; this.closeModal();
+    toast("Đã thêm " + added + " câu vào " + targetSub.shortName + "!", "ok");
+    this.go("curriculum");
+  },
+
+  openEditModal: function(qId) {
+    var q = getQ(qId); if (!q) return;
+    var body = "";
+    if (q.type === "single" || q.type === "multi") {
+      body = (q.opts || []).map(function(o, i) { return '<div class="field"><label>' + LETTERS[i] + '.</label><input class="input" id="edOpt' + i + '" value="' + esc(o) + '"></div>'; }).join("") +
+        '<div class="field"><label>Đáp án (0=A, 1=B, 2=C, 3=D)</label><input class="input" id="edAns" value="' + esc(q.type === "single" ? (q.ans != null ? q.ans : "") : (q.ans || []).join(",")) + '"></div>';
+    } else if (q.type === "tf") {
+      body = (q.items || []).map(function(it, i) {
+        return '<div class="card" style="padding:12px;margin-bottom:8px"><div class="field"><label>Ý ' + esc(it.k) + ')</label><input class="input" id="edTFt' + i + '" value="' + esc(it.text) + '"></div>' +
+          '<div class="grid grid-2"><select class="input" id="edTFa' + i + '"><option value="true"' + (it.ans === true ? " selected" : "") + '>Đúng</option><option value="false"' + (it.ans === false ? " selected" : "") + '>Sai</option></select>' +
+          '<input class="input" id="edTFe' + i + '" value="' + esc(it.explain || "") + '" placeholder="Giải thích"></div></div>';
+      }).join("");
+    } else {
+      body = '<div class="field"><label>Đáp án</label><input class="input" id="edAns" value="' + esc(q.ans || "") + '"></div>';
+    }
+    this.openModal(
+      '<div class="modal-head"><h3>Chỉnh sửa — ' + esc(q.id) + '</h3><button class="btn btn-ghost btn-sm" onclick="App.closeModal()">✕</button></div>' +
+      '<div class="field"><label>Câu hỏi</label><textarea class="input" id="edQ" style="min-height:80px">' + esc(q.q) + "</textarea></div>" + body +
+      '<div class="field"><label>Giải thích chung</label><textarea class="input" id="edExp" style="min-height:60px">' + esc(q.explain || "") + "</textarea></div>" +
+      '<div class="row-actions" style="justify-content:space-between"><button class="btn btn-danger btn-sm" onclick="App.deleteQuestion(\'' + esc(q.id) + '\')">Xóa câu</button><div class="row-actions"><button class="btn btn-secondary" onclick="App.closeModal()">Hủy</button><button class="btn btn-primary" onclick="App.saveEdit(\'' + esc(q.id) + '\')">💾 Lưu</button></div></div>'
+    );
+  },
+  saveEdit: function(qId) {
+    var q = getQ(qId); if (!q) return;
+    q.q = $("edQ").value.trim(); q.explain = $("edExp").value.trim(); q.answerSource = "user";
+    if (q.type === "single") {
+      q.opts = q.opts.map(function(_, i) { return $("edOpt" + i).value.trim(); });
+      var v = parseInt($("edAns").value, 10); q.ans = isNaN(v) ? null : v;
+    } else if (q.type === "multi") {
+      q.opts = q.opts.map(function(_, i) { return $("edOpt" + i).value.trim(); });
+      q.ans = $("edAns").value.split(",").map(function(x) { return parseInt(x.trim(), 10); }).filter(function(n) { return !isNaN(n); });
+    } else if (q.type === "tf") {
+      q.items.forEach(function(it, i) {
+        it.text = $("edTFt" + i).value.trim();
+        it.ans = $("edTFa" + i).value === "true";
+        it.explain = $("edTFe" + i).value.trim();
+      });
+    } else q.ans = $("edAns").value.trim();
+    saveState(); this.closeModal(); toast("Đã lưu chỉnh sửa!", "ok"); this.render();
+  },
+  deleteQuestion: function(qId) {
+    if (!confirm("Xóa vĩnh viễn câu hỏi này?")) return;
+    State.data.questions = State.data.questions.filter(function(q) { return q.id !== qId; });
+    delete State.progress.answered[qId]; delete State.progress.mistakes[qId];
+    saveState(); this.closeModal(); toast("Đã xóa.", "ok"); this.render();
+  },
+
+  exportBackup: function() {
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(State, null, 2)], { type: "application/json;charset=utf-8" }));
+    a.download = "sao-luu-on-tap-12-" + new Date().toISOString().slice(0, 10) + ".json";
+    a.click();
+    toast("Đã tải tệp sao lưu!", "ok");
+  },
+  restoreBackup: function(file) {
+    if (!file) return;
+    var r = new FileReader();
+    r.onload = function() {
+      try {
+        var p = JSON.parse(String(r.result));
+        if (!p.data || !Array.isArray(p.data.questions)) throw new Error("Tệp không hợp lệ");
+        if (!confirm("Khôi phục sao lưu? (Vẫn tự giữ thêm Lịch sử 12.)")) return;
+        var res = normalizeState(p);
+        State = res.state; saveState(); toast("Khôi phục thành công!", "ok"); App.render();
+      } catch (err) { toast("Lỗi: " + err.message, "bad"); }
+    };
+    r.readAsText(file, "UTF-8");
+  },
+  resetProgressOnly: function() {
+    if (!confirm("Xóa toàn bộ tiến độ làm bài và câu sai?")) return;
+    State.progress = defaultState().progress; State.examDraft = null;
+    saveState(); toast("Đã xóa tiến độ.", "ok"); this.render();
+  },
+  resetAll: function() {
+    if (!confirm("CẢNH BÁO: Khôi phục về mặc định ban đầu?")) return;
+    State = defaultState(); saveState(); toast("Đã khôi phục mặc định.", "ok"); this.render();
+  }
+};
+
+App.init();
+</script>
+</body>
+</html>
